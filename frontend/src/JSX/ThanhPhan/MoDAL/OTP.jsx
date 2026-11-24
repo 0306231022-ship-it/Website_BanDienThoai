@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import * as API from '../../../JS/API/API';
-import * as ThongBao from '../../../JS/FUNCTONS/ThongBao';
 import * as fun from '../../../JS/FUNCTONS/function';
+import { useModalContext } from "../../../CONTEXT/QuanLiModal";
 function XacThucOTP({DuLieu}) {
   // Trạng thái mã OTP dạng mảng 6 phần tử
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
@@ -10,6 +10,7 @@ function XacThucOTP({DuLieu}) {
   const [success, setSuccess] = useState('');
   const [countdown, setCountdown] = useState(60);
   const inputRefs = useRef([]);
+   const { OpenMoDal , CloseAllModals } = useModalContext();
   useEffect(() => {
     if (inputRefs.current[0]) {
       inputRefs.current[0].focus();
@@ -82,7 +83,7 @@ function XacThucOTP({DuLieu}) {
     try {
       Object.assign(DuLieu, { otp: otpValue });
       const formdata = fun.objectToFormData(DuLieu);
-      const ketqua = await API.CallAPI(formdata, { url: '/NguoiDung/DangKy', PhuongThuc: 1 });
+      const ketqua = await API.CallAPI(formdata, { url: '/NguoiDung/DangKy', PhuongThuc: 1 });  
       if(ketqua.validate){
         const newErr = {};
         ketqua.errors.forEach(error => {
@@ -93,7 +94,8 @@ function XacThucOTP({DuLieu}) {
       }
       if(ketqua.ThanhCong){
         setSuccess('Xác thực thành công! Vui lòng đăng nhập để tiếp tục.');
-        ThongBao.ThongBao_ThanhCong('Xác thực thành công! Vui lòng đăng nhập để tiếp tục.');
+        CloseAllModals();
+        OpenMoDal(null, { TenTrang: 'DangNhap', TieuDe: 'Đăng Nhập' });
       }else{
         setError(ketqua.message || 'Xác thực thất bại! Vui lòng thử lại.');
       }

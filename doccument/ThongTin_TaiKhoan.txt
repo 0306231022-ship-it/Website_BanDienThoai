@@ -1,3 +1,6 @@
 1. Thông tin đăng nhập admin
 email: dc01.nnh.2048ae@gmail.com
 mật khẩu: 0398004970
+2. Thông tin đăng nhập người dùng
+email: 0306231022@caothang.edu.vn
+mật khẩu: 0398004970

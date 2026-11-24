@@ -8,7 +8,6 @@ import ProtectedRoute from './middware/DangNhap_admin.jsx';
 import ProtectedRoutes from './middware/kiemtra_dangnhap.jsx';
 import {AppMDProvider } from './CONTEXT/QuanLiModal.js';
 const root = ReactDOM.createRoot(document.getElementById('root'));
-
 root.render(
   <React.StrictMode>
     <BrowserRouter>
@@ -16,7 +15,7 @@ root.render(
             <Routes>
               <Route path="/admin/*" element={<ProtectedRoute><TrangChuAdmin /></ProtectedRoute>} />
               <Route element={<ProtectedRoutes />}>
-                <Route path="/" element={<TrangChuWeb />} />
+                <Route path="/*" element={<TrangChuWeb />} />
               </Route>
               <Route path="/500" element={<ServerErrorPage />} />
       

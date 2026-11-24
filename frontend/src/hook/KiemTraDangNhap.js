@@ -10,7 +10,6 @@ export default function useQuanLiDangNhap() {
                 url: `/NguoiDung/dangxuat_nguoidung?TrangThai=${trangthai}`, 
                 PhuongThuc: 1 
             });
-            
             if (ketqua.ThanhCong) {
                 ThongBao.ThongBao_ThanhCong(ketqua.message);
                 return true;
@@ -24,6 +23,5 @@ export default function useQuanLiDangNhap() {
             return false;
         }
     }
-
     return { DangXuat };
 }

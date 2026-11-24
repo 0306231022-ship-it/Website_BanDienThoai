@@ -1,5 +1,5 @@
-import { NavLink, useNavigate, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { NavLink, Routes, Route } from "react-router-dom";
+import {  useState } from "react";
 
 // Import các components của bạn
 import HoSoCaNhan from './HoSoCaNhan';
@@ -13,26 +13,15 @@ import ChinhSuaThongTin from './ChinhSuaThongTin';
 import ChiTietDonHang from "./ChiTietDonHang";
 import HoaDon from "./HoaDon";
 import TongQuan from "./TongQuan";
-
-// Hooks & Context
-import { KiemTra, LayThongTinNguoiDung, DangXuat } from '../../../hook/KiemTraDangNhap';
-import { useModalContext } from "../../../CONTEXT/QuanLiModal";
+//import { useModalContext } from "../../../CONTEXT/QuanLiModal";
 
 function TrangChuNguoiDung() {
-    const [thongTinNguoiDung, setThongTinNguoiDung] = useState(null);
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [loading, setLoading] = useState(true);
-    
-    const { OpenMoDal, CloseAllModals } = useModalContext();
-    const navigate = useNavigate();
-    const location = useLocation();
+    const [thongTinNguoiDung] = useState(null);
+    //const { OpenMoDal, CloseAllModals } = useModalContext();
+
 
     const logout = async () => {
-        /*const result = await DangXuat();
-        if (result) {
-            navigate('/');
-            window.location.reload();
-        }*/
+   
     };
 
     /*useEffect(() => {
@@ -53,12 +42,12 @@ function TrangChuNguoiDung() {
         fetchAuth();
     }, []);*/
 
-    const ChuyenTab = (ten, tieuDe) => {
+    /*const ChuyenTab = (ten, tieuDe) => {
         CloseAllModals();
         OpenMoDal(null, { TenTrang: ten, TieuDe: tieuDe });
-    };
+    };*/
 
-    if (loading) {
+    /*if (loading) {
         return (
             <div className="h-screen w-full flex items-center justify-center bg-white">
                 <div className="w-10 h-10 border-4 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
@@ -88,7 +77,7 @@ function TrangChuNguoiDung() {
                 </div>
             </div>
         );
-    }
+    }*/
 
     const menuItems = [
         { path: "/nguoi-dung", icon: "fas fa-th-large", label: "Tổng Quan", end: true },

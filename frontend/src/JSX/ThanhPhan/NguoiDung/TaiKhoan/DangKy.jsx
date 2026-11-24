@@ -2,7 +2,6 @@ import { useModalContext } from "../../../../CONTEXT/QuanLiModal";
 import * as fun from '../../../../JS/FUNCTONS/function';
 import * as API from '../../../../JS/API/API';
 import * as ThongBao from '../../../../JS/FUNCTONS/ThongBao';
-import Loading from "../../../../JS/FUNCTONS/loading";
 import { useState } from "react";
 function DangKy() {
     const { OpenMoDal , CloseAllModals } = useModalContext();
@@ -15,71 +14,109 @@ function DangKy() {
     });
     const [XacNhan, setXacNhan] = useState('');
     const [err, setErr] = useState({});
-    const [ISLoading, setLoading] = useState(false);
+    const [errValidate, setErrValidate] = useState({});
     const ChuyenTab = ()=>{
         CloseAllModals();
         OpenMoDal(null, { TenTrang: 'DangNhap', TieuDe: 'Đăng Nhập' })
     }
     const DangKy_func = async()=>{
         setErr({});
-        setLoading(true);
         const kiemtra = await fun.KiemTraRong(formData);
         //{"Status":false,"ErrorKeys":["name","phone","email","password","confirm_password"]}
         if(kiemtra.Status===false){
-            setLoading(false);
             kiemtra.ErrorKeys.forEach(key=>{
                 setErr(prev=>({...prev, [key]: 'Không được để trống'}));
             });
             return;
         }
         if(XacNhan===''){
-            setLoading(false);
             setErr(prev=>({...prev, XacNhan: 'Bạn cần xác nhận điều khoản'}));
             return;
         }
         if(formData.password !== formData.confirm_password){
-            setLoading(false);
             setErr(prev=>({...prev, confirm_password: 'Mật khẩu xác nhận không khớp'}));
             return;
         }
+        if(!fun.validateEmail(formData.email)){
+            setErr(prev=>({...prev, email: 'Email không hợp lệ'}));
+            return;
+        }
+        if(!fun.validatePhone(formData.phone)){
+            setErr(prev=>({...prev, phone: 'Số điện thoại không hợp lệ'}));
+            return;
+        }
+        if(formData.password.length < 6){
+            setErr(prev=>({...prev, password: 'Mật khẩu phải có ít nhất 6 ký tự'}));
+            return;
+        }
+        if(formData.password.length > 20){
+            setErr(prev=>({...prev, password: 'Mật khẩu không được vượt quá 20 ký tự'}));
+            return;
+        }
         try {
-            const ketqua = await API.CallAPI(fun.objectToFormData({email: formData.email, TrangThai:1}), {url :'/NguoiDung/xacThuc_email_DangKy', PhuongThuc:1});
-            alert(JSON.stringify(ketqua))
-            if(ketqua.validation){
+            Object.assign(formData, { TrangThai:1 });
+            const ketqua = await API.CallAPI(fun.objectToFormData(formData), {url :'/NguoiDung/xacThuc_email_DangKy', PhuongThuc:1});
+            if(ketqua.Validate){
                 const newErr = {};
                 ketqua.errors.forEach(error => {
                     newErr[error.path] = error.msg;
                 });
-                setErr(newErr);
+                setErrValidate(newErr);
                 return;
             }
             if(ketqua.ThanhCong){
-                ThongBao.ThongBao_ThanhCong('Đăng ký thành công! Vui lòng kiểm tra email để xác nhận tài khoản.');
+                ThongBao.ThongBao_ThanhCong(ketqua.message || 'Mã OTP đã được gửi thành công. Vui lòng kiểm tra email của bạn!');
                 OpenMoDal(formData, { TenTrang: 'XacThucOTP', TieuDe: 'Xác Thực OTP'});
             }else{
                 ThongBao.ThongBao_Loi(ketqua.message);
             }
         } catch (error) {
-            setLoading(false);
             ThongBao.ThongBao_Loi('Có lỗi xảy ra trong quá trình đăng ký, vui lòng thử lại sau!');
-        } finally{
-            setLoading(false);
-        }
+        } 
     }
-    if(ISLoading){
-        return (
-            <div className="flex items-center justify-center h-[400px]">
-                <Loading size={50}/>
-            </div>
-        )
-    };
     return (
             <div className="bg-white flex flex-row-reverse rounded-2xl max-w-3xl p-5 items-center">
         
         <div className="md:w-1/2 px-8 md:px-12">
             <h2 className="font-bold text-2xl text-[#e11d48]">Tạo Tài Khoản</h2>
             <p className="text-sm mt-3 text-gray-600">Trở thành thành viên để nhận ngay voucher giảm giá 10% cho chiếc điện thoại đầu tiên!</p>
+        {errValidate && Object.values(errValidate).some(Boolean) && (
+  <div
+    role="alert"
+    className="mt-4 flex items-start gap-3 rounded-lg border border-red-200 border-l-4 border-l-red-500 bg-red-50 p-4 text-red-800 shadow-sm transition-all"
+  >
+    {/* Icon cảnh báo */}
+    <svg
+      className="mt-0.5 h-5 w-5 shrink-0 text-red-500"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth="2"
+      stroke="currentColor"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"
+      />
+    </svg>
 
+    <div className="flex-1 text-sm">
+      <h3 className="font-semibold text-red-900">
+        Vui lòng kiểm tra lại thông tin
+      </h3>
+      <ul className="mt-1.5 space-y-1 text-red-700">
+        {Object.entries(errValidate)
+          .filter(([, message]) => Boolean(message))
+          .map(([field, message]) => (
+            <li key={field} className="flex items-start gap-2">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
+              <span>{message}</span>
+            </li>
+          ))}
+      </ul>
+    </div>
+  </div>
+)}
             <div className="flex flex-col gap-3 mt-6">
                 <input onChange={(e)=>{setFormData(prev=>({...prev, name:e.target.value}))}} className="p-2 rounded-xl border w-full focus:outline-none focus:border-[#e11d48] text-sm" type="text" name="name" placeholder="Họ và tên"/>
                 {

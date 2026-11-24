@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import { Link , useNavigate } from 'react-router-dom';
-import { DangXuat } from '../../../hook/KiemTraDangNhap';
+import useQuanLiDangNhap from '../../../hook/KiemTraDangNhap';
 function Menu({ user }) {
     const [showUserMenu, setShowUserMenu] = useState(false);
+    const { DangXuat } = useQuanLiDangNhap();
     const navigate = useNavigate();
     const handleLogout = async () => {
-        /*const result = await DangXuat();
+        const result = await DangXuat(0);
         if (result) {
+            setShowUserMenu(false);
             navigate('/');
             window.location.reload();
-        }*/
+        }
     }
-
     return (
         <div className="relative inline-block text-left">
             <button 

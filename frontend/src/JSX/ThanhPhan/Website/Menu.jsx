@@ -5,22 +5,39 @@ import { useModalContext } from "../../../CONTEXT/QuanLiModal";
 import MenuND from './MenuND';
 import {Lay_SoLuong_GioHang } from '../../../hook/ThongTinHienThi_Website';
 import { io } from 'socket.io-client';
-import { website } from '../../../hook/ThongTinHienThi_Website';
+import { website , Lay_TTCaNhan } from '../../../hook/ThongTinHienThi_Website';
 const socket = io('http://localhost:3001');
 function Menu() {
-   
     const { OpenMoDal } = useModalContext();
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [user, setUser] = useState(null);
     const [cartCount, setCartCount] = useState(0);
-         const [TTwebsite,setWebsite]=useState([])
-          useEffect(() => {
-            const GetTTwebsite = async () => {
-              const data= await website()
-              setWebsite(data);
-            };
-            GetTTwebsite();
-          }, []);
+    const [TTwebsite,setWebsite]=useState([])
+    useEffect(() => {
+        const GetTTwebsite = async () => {
+        try {
+            const [data, data2] = await Promise.all([website(), Lay_TTCaNhan(0)]);
+            if (data?.DuLieu)setWebsite(data.DuLieu);
+            const duLieuND = Array.isArray(data2?.DuLieu)
+                                ? data2.DuLieu[0]
+                                : data2?.DuLieu;
+            setUser(data2?.DuLieu || {});
+            if (duLieuND && duLieuND.IDND) {
+                setIsLoggedIn(true);
+                setUser(duLieuND); 
+                const cartQuantity = await Lay_SoLuong_GioHang(duLieuND.IDND);
+                setCartCount(cartQuantity || 0);
+            } else {
+                setIsLoggedIn(false);
+                setUser(null);
+            }
+        } catch (error) {
+            console.error('Lỗi tải thông tin website/người dùng:', error);
+        }
+    };
+
+  GetTTwebsite();
+}, []);
      useEffect(() => {
         
         const fetchData = async () => {
