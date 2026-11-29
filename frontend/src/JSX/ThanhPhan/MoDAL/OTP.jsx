@@ -48,8 +48,6 @@ function XacThucOTP({DuLieu}) {
   const handlePaste = (e) => {
     e.preventDefault();
     const pastedData = e.clipboardData.getData('text').trim();
-
-    // Kiểm tra nếu là chuỗi 6 số
     if (/^\d{6}$/.test(pastedData)) {
       const digits = pastedData.split('');
       setOtp(digits);
@@ -109,11 +107,6 @@ function XacThucOTP({DuLieu}) {
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/60 border border-slate-100">
-        
-        {/* Nút Quay lại (nếu có) */}
-  
-
-        {/* HEADER */}
         <div className="text-center mb-8">
           <div className="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-inner">
             <i className="fa-solid fa-shield-halved text-2xl"></i>
@@ -126,10 +119,7 @@ function XacThucOTP({DuLieu}) {
           </p>
         </div>
 
-        {/* FORM NHẬP OTP */}
         <form onSubmit={handleSubmit} className="space-y-6">
-          
-          {/* 6 Ô NHẬP OTP ĐỘC LẬP */}
           <div className="flex justify-between gap-2 sm:gap-2.5">
             {otp.map((digit, index) => (
               <input
@@ -153,8 +143,6 @@ function XacThucOTP({DuLieu}) {
               />
             ))}
           </div>
-
-          {/* THÔNG BÁO LỖI HOẶC THÀNH CÔNG */}
           <div className="min-h-[22px]">
             {error ? (
               <p className="text-xs text-rose-500 text-center font-medium flex items-center justify-center gap-1.5 animate-fadeIn">
@@ -168,8 +156,6 @@ function XacThucOTP({DuLieu}) {
               </p>
             ) : null}
           </div>
-
-          {/* NÚT XÁC NHẬN */}
           <button
             type="submit"
             disabled={loading || otp.join('').length < 6}
@@ -188,8 +174,6 @@ function XacThucOTP({DuLieu}) {
               <span>Xác nhận</span>
             )}
           </button>
-
-          {/* BỘ ĐẾM NGƯỢC & NÚT GỬI LẠI MÃ */}
           <div className="text-center pt-2">
             <p className="text-xs text-slate-500">
               Bạn chưa nhận được mã?{' '}
@@ -207,7 +191,6 @@ function XacThucOTP({DuLieu}) {
               </button>
             </p>
           </div>
-
         </form>
       </div>
     </div>

@@ -1,13 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useModalContext } from "../../../../CONTEXT/QuanLiModal";
 import { useState } from 'react';
-import * as fun from '../../../../JS/FUNCTONS/function';
-import * as API from '../../../../JS/API/API';
-import * as ThongBao from '../../../../JS/FUNCTONS/ThongBao';
-import { useNavigate } from 'react-router-dom';
+import useQuanLiDangNhap from '../../../hook/KiemTraDangNhap';
 function DangNhap() {
+    const { DangNhap_func } = useQuanLiDangNhap();
     const { OpenMoDal, CloseAllModals } = useModalContext();
-    const navigate = useNavigate();
     const [formData, setFormData] = useState({
         email: '',
         password: ''
@@ -21,46 +18,7 @@ function DangNhap() {
         OpenMoDal(null, { TenTrang: 'DangKy', TieuDe: 'Đăng Ký' });
     };
 
-    const DangNhap_func = async () => {
-        setLoading(true);
-        const kiemtra = fun.KiemTraRong(formData);
-        
-        if (kiemtra.Status === false) {
-            kiemtra.ErrorKeys.forEach(key => {
-                seterrr(prev => ({ ...prev, [key]: 'Không được để trống!' }));
-            });
-            setLoading(false);
-            return;
-        }
-        
-        seterrr({});
-        const kiemtra_email = fun.validateEmail(formData.email);
-        
-        if (!kiemtra_email) {
-            seterrr(prev => ({ ...prev, email: 'Email không hợp lệ!' }));
-            setLoading(false);
-            return;
-        }
-
-        try {
-            const formdata_send = fun.objectToFormData(formData);
-            const ketqua = await API.CallAPI(formdata_send, { url: '/NguoiDung/dangnhap', PhuongThuc: 1 });
-            if (ketqua.ThanhCong) {
-                ThongBao.ThongBao_ThanhCong(ketqua.message);
-                const userData = ketqua.DuLieu;
-                if (userData.LOAIND === 1) {
-                    navigate('/admin');
-                }
-                CloseAllModals();
-            } else {
-                ThongBao.ThongBao_Loi(ketqua.message);
-            }
-        } catch (error) {
-            console.error('Lỗi khi gọi API:', error);
-        } finally {
-            setLoading(false);
-        }
-    };
+    
 
     return (
         <div className="bg-white flex flex-col md:flex-row max-w-4xl w-full mx-auto transition-all duration-300">
@@ -126,7 +84,7 @@ function DangNhap() {
 
                     {/* Submit Button */}
                     <button 
-                        onClick={DangNhap_func} 
+                        onClick={()=>{DangNhap_func(formData)}} 
                         disabled={loading}
                         className="w-full mt-2 bg-[#e11d48] hover:bg-[#be123c] text-white font-medium py-3 rounded-xl transition-all duration-300 shadow-lg shadow-[#e11d48]/30 flex items-center justify-center gap-2"
                     >
