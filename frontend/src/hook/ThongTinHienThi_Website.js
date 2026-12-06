@@ -8,15 +8,7 @@ export async function website() {
         return null;
     }
 }
-export async function Lay_TTCaNhan(trangthai) {
-    try {
-         const res = await API.CallAPI(undefined, { url: `/NguoiDung/kiemtra?TrangThai=${trangthai}`, PhuongThuc: 2 });
-       return res;
-    } catch (error) {
-        console.error('Lỗi khi lấy thông tin cá nhân:', error);
-        return null;
-    }
-}
+
 
 export async function Lay_SoLuong_GioHang(idnd) {
     try {

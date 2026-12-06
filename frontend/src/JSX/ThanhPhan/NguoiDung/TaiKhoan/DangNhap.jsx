@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useModalContext } from "../../../../CONTEXT/QuanLiModal";
 import { useState } from 'react';
-import useQuanLiDangNhap from '../../../hook/KiemTraDangNhap';
+import useQuanLiDangNhap from '../../../../hook/KiemTraDangNhap';
 function DangNhap() {
     const { DangNhap_func } = useQuanLiDangNhap();
     const { OpenMoDal, CloseAllModals } = useModalContext();
@@ -12,14 +12,16 @@ function DangNhap() {
     const [err, seterrr] = useState({});
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
-
     const ChuyenTab = () => {
         CloseAllModals();
         OpenMoDal(null, { TenTrang: 'DangKy', TieuDe: 'Đăng Ký' });
     };
-
-    
-
+    const DangNhap = async (formData) => {
+        setLoading(true);
+        const result = await DangNhap_func(formData);
+        setLoading(result.loading);
+        if (result.err) seterrr(result.err);
+    }
     return (
         <div className="bg-white flex flex-col md:flex-row max-w-4xl w-full mx-auto transition-all duration-300">
             
@@ -84,7 +86,7 @@ function DangNhap() {
 
                     {/* Submit Button */}
                     <button 
-                        onClick={()=>{DangNhap_func(formData)}} 
+                        onClick={()=>{DangNhap(formData)}} 
                         disabled={loading}
                         className="w-full mt-2 bg-[#e11d48] hover:bg-[#be123c] text-white font-medium py-3 rounded-xl transition-all duration-300 shadow-lg shadow-[#e11d48]/30 flex items-center justify-center gap-2"
                     >

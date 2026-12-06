@@ -2,19 +2,21 @@ import { Link } from "react-router-dom";
 import * as fun from '../../../../JS/FUNCTONS/function';
 import { useEffect , useState} from "react";
 import { useModalContext } from "../../../../CONTEXT/QuanLiModal";
-import { website , Lay_TTCaNhan } from "../../../../hook/ThongTinHienThi_Website";
+import { website } from "../../../../hook/ThongTinHienThi_Website";
+import useQuanLiDangNhap from "../../../../hook/KiemTraDangNhap";
 function HoSo() {
     const { OpenMoDal } = useModalContext();
     const [TTwebsite,setWebsite]=useState([])
     const [TTCaNhan,setTTCaNhan]=useState([])
+    const { KiemTraDangNhap } = useQuanLiDangNhap();  
   useEffect(() => {
     const GetTTwebsite = async () => {
-      const [data, data2] = await Promise.all([website(),Lay_TTCaNhan(1)]);
+      const [data, data2] = await Promise.all([website(),KiemTraDangNhap(1)]);
       setWebsite(data.DuLieu);
       setTTCaNhan(data2.DuLieu);
     };
   GetTTwebsite();
-  }, []);
+  }, [KiemTraDangNhap]);
 
     return (
         <>

@@ -2,7 +2,7 @@ import * as API from '../JS/API/API';
 import * as ThongBao from '../JS/FUNCTONS/ThongBao';
 import * as fun from '../JS/FUNCTONS/function';
 import { useNavigate } from 'react-router-dom';
-import { useModalContext } from "../../../../CONTEXT/QuanLiModal";
+import { useModalContext } from "../CONTEXT/QuanLiModal";
 export default function useQuanLiDangNhap() {
     const navigate = useNavigate();
     const { CloseAllModals } = useModalContext();
@@ -35,7 +35,6 @@ export default function useQuanLiDangNhap() {
                 err(prev => ({ ...prev, [key]: 'Không được để trống!' }));
             });
         }
-        err({});
         const kiemtra_email = fun.validateEmail(formData.email);
         if (!kiemtra_email) {
             err(prev => ({ ...prev, email: 'Email không hợp lệ!' }));
@@ -49,6 +48,16 @@ export default function useQuanLiDangNhap() {
         try {
             const formdata_send = fun.objectToFormData(formData);
             const ketqua = await API.CallAPI(formdata_send, { url: '/NguoiDung/dangnhap', PhuongThuc: 1 });
+            if (ketqua.validate) {
+                const newErr = {};
+                ketqua.errors.forEach(error => {
+                    newErr[error.path] = error.msg;
+                });
+                return {
+                    loading: false,
+                    err: newErr
+                }
+            }
             if (ketqua.ThanhCong) {
                 ThongBao.ThongBao_ThanhCong(ketqua.message);
                 const userData = ketqua.DuLieu;
@@ -59,12 +68,22 @@ export default function useQuanLiDangNhap() {
             }
         } catch (error) {
             console.error('Lỗi khi gọi API:', error);
-            ThongBao.ThongBao_CanhBao('Có lỗi sảy ra, Vui lòng kiểm tra lại!')
+            ThongBao.ThongBao_CanhBao('Có lỗi sảy ra, Vui lòng kiểm tra lại!');
+            
         } finally {
             return {
-                loading: false
+                loading: false,
             }
         }
     };
-    return { DangXuat, DangNhap_func };
+    async function KiemTraDangNhap(trangthai) {
+        try {
+             const res = await API.CallAPI(undefined, { url: `/NguoiDung/kiemtra?TrangThai=${trangthai}`, PhuongThuc: 2 });
+           return res;
+        } catch (error) {
+            console.error('Lỗi khi lấy thông tin cá nhân:', error);
+            return null;
+        }
+    }
+    return { DangXuat, DangNhap_func, KiemTraDangNhap };
 }

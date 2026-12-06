@@ -189,37 +189,6 @@ export default class CanhanADController{
             });
         });
     }
-
-    static async KiemTraDangNhap_NguoiDung(req, res) {
-       const userId = req.user.id; 
-        if (!userId) {
-            return res.json({
-                ThanhCong: false,
-                message: 'Bạn chưa đăng nhập!'
-            });
-        }
-        try {
-            const kiemtra_id = await adminModel.kiemtraid(userId);
-            if (!kiemtra_id) {
-                return res.json({
-                    ThanhCong: false,
-                    message: 'Người dùng không tồn tại!'
-                });
-            }
-            const user = await adminModel.LayTT_ID(userId);
-            return res.json({
-                ThanhCong: true,
-                DuLieu: user
-            });
-
-        } catch (error) {
-            console.error('Lỗi trong quá trình kiểm tra đăng nhập:', error);
-            return res.json({
-                ThanhCong: false,
-                message: 'Token không hợp lệ!'
-            });
-        }
-    }
      static async DangXuat(req, res) {
          const userId = req.user.id;
          const trangthai = parseInt(req.query.TrangThai);
@@ -252,6 +221,10 @@ export default class CanhanADController{
                     path: '/'
                 });
             }
+            return res.json({
+                ThanhCong: true,
+                message: 'Bạn đã đăng xuất thành công!'
+            });
         } catch (error) {
             console.error('Lỗi trong quá trình kiểm tra đăng nhập:', error);
             return res.json({
@@ -259,11 +232,41 @@ export default class CanhanADController{
                 message: 'Token không hợp lệ!'
             });
         }
-          return res.json({
-                    ThanhCong: true,
-                    message: 'Bạn đã đăng xuất thành công!'
+          
+    }
+    // đã sữa bên trên 06/12/2026
+
+    static async KiemTraDangNhap_NguoiDung(req, res) {
+       const userId = req.user.id; 
+        if (!userId) {
+            return res.json({
+                ThanhCong: false,
+                message: 'Bạn chưa đăng nhập!'
+            });
+        }
+        try {
+            const kiemtra_id = await adminModel.kiemtraid(userId);
+            if (!kiemtra_id) {
+                return res.json({
+                    ThanhCong: false,
+                    message: 'Người dùng không tồn tại!'
                 });
             }
+            const user = await adminModel.LayTT_ID(userId);
+            return res.json({
+                ThanhCong: true,
+                DuLieu: user
+            });
+
+        } catch (error) {
+            console.error('Lỗi trong quá trình kiểm tra đăng nhập:', error);
+            return res.json({
+                ThanhCong: false,
+                message: 'Token không hợp lệ!'
+            });
+        }
+    }
+    
     static async ChinhSuaAnhNguoiDung(req, res) {
         const userId = req.user.id;
         const files = req.files;
@@ -615,8 +618,6 @@ export default class CanhanADController{
         });
     }
 }
-
-    // chưa kiểm tra bên dưới
     static async ThongTin_NguoiDung(req,res){
         const token = req.cookies.token_nguoidung;
         if (!token) {

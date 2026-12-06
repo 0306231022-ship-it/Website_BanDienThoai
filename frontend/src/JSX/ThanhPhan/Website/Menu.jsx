@@ -5,7 +5,8 @@ import { useModalContext } from "../../../CONTEXT/QuanLiModal";
 import MenuND from './MenuND';
 import {Lay_SoLuong_GioHang } from '../../../hook/ThongTinHienThi_Website';
 import { io } from 'socket.io-client';
-import { website , Lay_TTCaNhan } from '../../../hook/ThongTinHienThi_Website';
+import { website} from '../../../hook/ThongTinHienThi_Website';
+import useQuanLiDangNhap from '../../../hook/KiemTraDangNhap';
 const socket = io('http://localhost:3001');
 function Menu() {
     const { OpenMoDal } = useModalContext();
@@ -13,10 +14,11 @@ function Menu() {
     const [user, setUser] = useState(null);
     const [cartCount, setCartCount] = useState(0);
     const [TTwebsite,setWebsite]=useState([])
+    const { KiemTraDangNhap } = useQuanLiDangNhap();
     useEffect(() => {
         const GetTTwebsite = async () => {
         try {
-            const [data, data2] = await Promise.all([website(), Lay_TTCaNhan(0)]);
+            const [data, data2] = await Promise.all([website(), KiemTraDangNhap(0)]);
             if (data?.DuLieu)setWebsite(data.DuLieu);
             const duLieuND = Array.isArray(data2?.DuLieu)
                                 ? data2.DuLieu[0]
@@ -37,7 +39,7 @@ function Menu() {
     };
 
   GetTTwebsite();
-}, []);
+}, [KiemTraDangNhap]);
      useEffect(() => {
         
         const fetchData = async () => {

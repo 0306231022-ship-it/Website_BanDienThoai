@@ -5,22 +5,22 @@ import QuanLiTT from '../ThanhPhan/Admin/Menu/QuanLiTT';
 import QuanLiTTCaNhan from '../ThanhPhan/Admin/Menu/QuanLiTTCaNhan';
 import { useNavigate } from 'react-router-dom';
 import useQuanLiDangNhap from '../../hook/KiemTraDangNhap';
-import {website, Lay_TTCaNhan} from '../../hook/ThongTinHienThi_Website';
+import {website} from '../../hook/ThongTinHienThi_Website';
 
 function TrangChuAdmin() {
-  const { DangXuat } = useQuanLiDangNhap();
+  const { DangXuat , KiemTraDangNhap } = useQuanLiDangNhap();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [TTwebsite,setWebsite]=useState([])
   const [TTCaNhan,setTTCaNhan]=useState([])
   const navigate = useNavigate();
   useEffect(() => {
     const GetTTwebsite = async () => {
-      const [data, data2] = await Promise.all([website(),Lay_TTCaNhan(1)]);
+      const [data, data2] = await Promise.all([website(),KiemTraDangNhap(1)]);
       setWebsite(data.DuLieu);
       setTTCaNhan(data2.DuLieu);
     };
   GetTTwebsite();
-  }, [navigate]);
+  }, [navigate, DangXuat, KiemTraDangNhap]);
   const XuLyDangXuat = async (trangthai) => {
     const thanhcong = await DangXuat(trangthai);
     if (thanhcong) {

@@ -15,19 +15,20 @@ import SanPhamThuongHieu from '../ThanhPhan/Website/SanPhem_ThuongHieu';
 import ChiTietSanPhamUser from '../ThanhPhan/Website/ChiTietSP';
 import TatCaSanPhamMoi from '../ThanhPhan/Website/TatCaSanPhamMoi';
 import TatCaThuongHieu from '../ThanhPhan/Website/TatCaThuongHieu';
+import ProtectedRoutes from '../../middware/kiemtra_dangnhap';
 function TrangChuWeb() {
     return (
         <div className="font-sans text-gray-800">
             <Menu />
             <main className="pt-40 p-5 mt-5">
                 <Routes>
-                    <Route path="/"  element={<SanPhamTrangChu />} />
+                     <Route path="/"  element={<SanPhamTrangChu />} />
                     <Route path="/san-pham" element={<SanPham />} />
                     <Route path="/ai-cong-nghe" element={<AI_CONGNGHE />} />
                     <Route path="/ben-vung" element={<BenVung />} />
                     <Route path="/ho-tro" element={<HoTro />} />
                     <Route path="/gio-hang" element={<GioHang />} />
-                    <Route path="/nguoi-dung/*" element={<TrangChuNguoiDung />} />
+                    <Route element={<ProtectedRoutes />}> <Route path="/nguoi-dung/*" element={<TrangChuNguoiDung />} /></Route>
                     <Route path="/san-pham/:id/:name" element={<SanPhamThuongHieu />} />
                     <Route path="/san-pham-moi" element={<TatCaSanPhamMoi />} />
                     <Route path="/chi-tiet-san-pham/:id" element={<ChiTietSanPhamUser />} />

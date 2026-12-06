@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { Lay_TTCaNhan } from '../hook/ThongTinHienThi_Website';
+import useQuanLiDangNhap from '../hook/KiemTraDangNhap';
 
 const ProtectedRoute = ({ children }) => {
     const [status, setStatus] = useState({ isLoading: true, isAllowed: false });
-
+    const { KiemTraDangNhap } = useQuanLiDangNhap();
     useEffect(() => {
         let isMounted = true;
         const checkAuth = async () => {
             try {
-                const res = await Lay_TTCaNhan(1);
+                const res = await KiemTraDangNhap(1);
                 if (!isMounted) return;
                 const rawData = Array.isArray(res?.DuLieu) ? res?.DuLieu[0] : (res?.DuLieu ?? res);
                 const loaind = Number(rawData?.LOAIND ?? rawData?.loaind);
@@ -24,6 +24,7 @@ const ProtectedRoute = ({ children }) => {
 
         checkAuth();
         return () => { isMounted = false; };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     if (status.isLoading) return <div style={{ padding: 20 }}>Đang xác thực Admin...</div>;

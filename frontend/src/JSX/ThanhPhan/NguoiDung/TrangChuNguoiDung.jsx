@@ -1,5 +1,5 @@
 import { NavLink, Routes, Route } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import HoSoCaNhan from './HoSoCaNhan';
 import LichSuDonHang from './LichSuDonHang';
 import XemDon from "./XemDonHang";
@@ -12,22 +12,26 @@ import ChiTietDonHang from "./ChiTietDonHang";
 import HoaDon from "./HoaDon";
 import TongQuan from "./TongQuan";
 import useQuanLiDangNhap from '../../../hook/KiemTraDangNhap';
-//import { useModalContext } from "../../../CONTEXT/QuanLiModal";
+import { useModalContext } from "../../../CONTEXT/QuanLiModal";
 
 function TrangChuNguoiDung() {
-    const [thongTinNguoiDung] = useState(null);
-    const { DangXuat } = useQuanLiDangNhap();
-    //const { OpenMoDal, CloseAllModals } = useModalContext();
+    const [thongTinNguoiDung, setThongTinNguoiDung] = useState(null);
+    const { DangXuat,KiemTraDangNhap } = useQuanLiDangNhap();
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const { OpenMoDal, CloseAllModals } = useModalContext();
 
    
-    /*useEffect(() => {
+    useEffect(() => {
         const fetchAuth = async () => {
             try {
-                const loggedIn = await KiemTra();
-                if (loggedIn) {
-                    setIsLoggedIn(true);
-                    const userInfo = await LayThongTinNguoiDung();
+                const loggedIn = await KiemTraDangNhap(0);
+                if(loggedIn?.ThanhCong) {
+                    const userInfo = Array.isArray(loggedIn?.DuLieu) ? loggedIn?.DuLieu[0] : loggedIn?.DuLieu;
                     setThongTinNguoiDung(userInfo);
+                    setIsLoggedIn(true);
+                }else {
+                    setIsLoggedIn(false);
                 }
             } catch (error) {
                 console.error("Auth Error:", error);
@@ -36,14 +40,15 @@ function TrangChuNguoiDung() {
             }
         };
         fetchAuth();
-    }, []);*/
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
-    /*const ChuyenTab = (ten, tieuDe) => {
+    const ChuyenTab = (ten, tieuDe) => {
         CloseAllModals();
         OpenMoDal(null, { TenTrang: ten, TieuDe: tieuDe });
-    };*/
+    };
 
-    /*if (loading) {
+    if (loading) {
         return (
             <div className="h-screen w-full flex items-center justify-center bg-white">
                 <div className="w-10 h-10 border-4 border-red-600 border-t-transparent rounded-full animate-spin"></div>
@@ -73,7 +78,7 @@ function TrangChuNguoiDung() {
                 </div>
             </div>
         );
-    }*/
+    }
 
     const menuItems = [
         { path: "/nguoi-dung", icon: "fas fa-th-large", label: "Tổng Quan", end: true },
@@ -82,9 +87,7 @@ function TrangChuNguoiDung() {
         { path: "/nguoi-dung/dia-chi-cua-toi", icon: "fas fa-map-marker-alt", label: "Địa Chỉ" },
         { path: "/nguoi-dung/san-pham-yeu-thich", icon: "fas fa-heart", label: "Yêu Thích" },
     ];
-
-    // Tên hiển thị dự phòng để tránh avatar bị chữ "UN" (Undefined)
-    const tenHienThi = thongTinNguoiDung?.HOTEN || "BTP Linh";
+    const tenHienThi = thongTinNguoiDung?.HOTEN || "Người Dùng";
 
     return (
         <div className="min-h-screen bg-[#F8FAFC] relative">
@@ -135,7 +138,7 @@ function TrangChuNguoiDung() {
                                 
                                 <div className="pt-4 mt-4 border-t border-gray-100">
                                     <button 
-                                        onClick={DangXuat(0)}
+                                        onClick={async () => { await DangXuat(0); }}
                                         className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-slate-700 hover:bg-slate-900 hover:text-white transition-all font-bold active:scale-95"
                                     >
                                         <i className="fas fa-sign-out-alt w-5"></i>

@@ -31,7 +31,6 @@ function Menu({ user }) {
                             <Link 
                                 to="/nguoi-dung" 
                                 className="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700 transition"
-                                onClick={() => setShowUserMenu(false)}
                             >
                                 <i className="fas fa-info-circle w-5"></i> Thông tin cá nhân
                             </Link>

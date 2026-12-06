@@ -31,7 +31,7 @@ function TongQuan() {
           <h1 className="text-3xl md:text-4xl font-black mb-3 tracking-tight">
             Chào mừng trở lại,{' '}
             <span className="text-amber-300 uppercase">
-              {thongTinNguoiDung?.HOTEN || 'BTP Linh'}
+              {thongTinNguoiDung?.HOTEN || "Người Dùng"}
             </span>
             ! 👋
           </h1>
