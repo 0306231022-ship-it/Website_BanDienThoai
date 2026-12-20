@@ -234,8 +234,6 @@ export default class CanhanADController{
         }
           
     }
-    // đã sữa bên trên 06/12/2026
-
     static async KiemTraDangNhap_NguoiDung(req, res) {
        const userId = req.user.id; 
         if (!userId) {
@@ -266,7 +264,6 @@ export default class CanhanADController{
             });
         }
     }
-    
     static async ChinhSuaAnhNguoiDung(req, res) {
         const userId = req.user.id;
         const files = req.files;
@@ -291,7 +288,7 @@ export default class CanhanADController{
                     message: 'Không tìm thấy ảnh đại diện người dùng!'
                 });
             }
-            await xoaFileCu(layAnhCu.AVATAR);
+            layAnhCu.AVATAR!== process.env.ANH_MACDINH && await xoaFileCu(layAnhCu.AVATAR);
             let pathFile = files[0].filename;
             let DuongDan = 'uploads/AnhDaiDien/' + pathFile;
             if (!pathFile) {
@@ -572,17 +569,13 @@ export default class CanhanADController{
                     }
                     const SoSanh_MatKhau = await compare(value, kiemtra.MA_OTP);
                     if (!SoSanh_MatKhau) {
-                        // Tăng số lần sai trong DB
                         await XacThucModel.Tang_sai(email);
                         throw new Error(`Mã OTP không chính xác! (Bấm sai ${SO_LAN_SAI + 1}/5 lần)`);
                     }
-
-                    return true; // OTP hợp lệ
+                    return true; 
                 })
                 .run(req)
         ]);
-
-        // Kiểm tra kết quả Validation
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
             return res.json({
@@ -590,21 +583,15 @@ export default class CanhanADController{
                 errors: errors.array()
             });
         }
-
-        // Cập nhật mật khẩu mới
         const hashedPassword = await hash(matKhauMoiInput, 10);
-        const ketqua = await adminModel.DatLaiMatKhau_NguoiDung(emailInput, hashedPassword);
-
+        const ketqua = await adminModel.DatLaiMatKhau_NguoiDung(emailInput, hashedPassword); 
         if (!ketqua) {
             return res.json({
                 ThanhCong: false,
                 message: 'Cập nhật mật khẩu thất bại, vui lòng thử lại sau!'
             });
         }
-
-        // Hủy OTP sau khi đổi mật khẩu thành công
         await XacThucModel.Huy_otp(emailInput);
-
         return res.json({
             ThanhCong: true,
             message: 'Đặt lại mật khẩu thành công!'
@@ -618,6 +605,7 @@ export default class CanhanADController{
         });
     }
 }
+      // đã sữa bên trên 20/12/2026
     static async ThongTin_NguoiDung(req,res){
         const token = req.cookies.token_nguoidung;
         if (!token) {

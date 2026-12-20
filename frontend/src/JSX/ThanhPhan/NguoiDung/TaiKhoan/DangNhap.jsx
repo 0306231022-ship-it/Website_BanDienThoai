@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { useModalContext } from "../../../../CONTEXT/QuanLiModal";
 import { useState } from 'react';
 import useQuanLiDangNhap from '../../../../hook/KiemTraDangNhap';
@@ -51,7 +50,12 @@ function DangNhap() {
                     <div className="relative">
                         <div className="flex justify-between items-center mb-1">
                             <label className="block text-xs font-semibold text-gray-600 uppercase">Mật khẩu</label>
-                            <Link to="/quen-mat-khau" className="text-xs text-[#e11d48] hover:underline font-medium">Quên mật khẩu?</Link>
+                            <button 
+                                 onClick={() => OpenMoDal({TrangThai: 'N/A'}, { TenTrang: 'QuenMatKhau', TieuDe:' Quên mật khẩu' , icon:'fa-solid fa-key text-indigo-500' })} 
+                                className="text-xs text-[#e11d48] hover:underline font-medium"
+                            >
+                                Quên mật khẩu?
+                            </button>
                         </div>
                         <div className="relative">
                             <input 

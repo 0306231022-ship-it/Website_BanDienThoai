@@ -3,7 +3,6 @@ import * as API from '../../../JS/API/API';
 import * as fun from '../../../JS/FUNCTONS/function';
 import { useModalContext } from "../../../CONTEXT/QuanLiModal";
 function XacThucOTP({DuLieu}) {
-  // Trạng thái mã OTP dạng mảng 6 phần tử
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');

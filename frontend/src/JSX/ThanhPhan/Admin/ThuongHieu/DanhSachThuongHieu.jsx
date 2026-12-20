@@ -15,10 +15,9 @@ function DanhSachThuongHieu() {
         const fetchData = async () => {
             setloading(true)
             try {
-                const ketqua = await API.CallAPI(undefined, { url: `/admin/thuonghieu?page=${Trang}`, PhuongThuc: 2  });
+                const ketqua = await API.CallAPI(undefined, { url: `/admin/thuonghieu?page=${Trang}&TrangThai=${1}`, PhuongThuc: 2  });
                 setDuLieu(ketqua.thuongHieu);
                 setdulieuTrang(ketqua.pagination);
-                setloading(false)
             } catch (error) {
                 console.error("Lỗi khi lấy dữ liệu:", error);
                 setDuLieu([]);

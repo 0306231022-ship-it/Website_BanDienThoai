@@ -11,7 +11,7 @@ function ChinhSuaImgaeVaTens({DuLieu}) {
         </div>
       </div>
       <div className="space-y-3">
-        <button  onClick={() => OpenMoDal({ DuLieu: DuLieu?.TEN },{TenTrang:'ChinhSuaTen', url:'/NguoiDung/ChinhSuaTenNguoiDung'})} className="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-blue-50 border border-gray-100 rounded-2xl transition-all group">
+        <button  onClick={() => OpenMoDal({ DuLieu: DuLieu?.TEN },{TenTrang:'ChinhSuaTen', url:`/NguoiDung/ChinhSuaTenNguoiDung?TrangThai=${DuLieu?.TrangThai}`})} className="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-blue-50 border border-gray-100 rounded-2xl transition-all group">
           <div className="flex items-center gap-4">
             <div className="w-11 h-11 bg-white shadow-sm text-blue-600 rounded-xl flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
               <i className="fa-solid fa-font text-lg"></i>
@@ -26,7 +26,7 @@ function ChinhSuaImgaeVaTens({DuLieu}) {
           </div>
         </button>
         <button
-          onClick={() => OpenMoDal({ avatar: DuLieu?.avatar },{TenTrang:'SuaAnhThuongHieu', url:'/NguoiDung/ChinhSuaAnhNguoiDung'})}
+          onClick={() => OpenMoDal({ avatar: DuLieu?.avatar },{TenTrang:'SuaAnhThuongHieu', url: `/NguoiDung/ChinhSuaAnhNguoiDung?TrangThai=${DuLieu?.TrangThai}`})}
           className="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-purple-50 border border-gray-100 rounded-2xl transition-all group"
         >
           <div className="flex items-center gap-4">

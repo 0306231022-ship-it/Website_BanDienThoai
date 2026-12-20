@@ -19,7 +19,7 @@ function NhaCungCap() {
         const LoadDL = async () => {
             setloading(true);
             try {
-                const ketqua = await API.CallAPI(undefined, { url: `/admin/layTTnhacungcap?page=${Trang}`, PhuongThuc: 2 });
+                const ketqua = await API.CallAPI(undefined, { url: `/admin/layTTnhacungcap?page=${Trang}&TrangThai=${1}`, PhuongThuc: 2 });
                 const data = ketqua.nhacungcap || [];
                 setDuLieu(data);
                 setTimKiem(data);

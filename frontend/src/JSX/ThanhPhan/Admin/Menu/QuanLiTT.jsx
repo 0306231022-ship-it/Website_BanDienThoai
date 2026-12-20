@@ -4,7 +4,7 @@ import DonHang from '../DonHang/DonHang';
 import DanhSachSanPham from '../SanPham/DanhSachSanPham';
 import ChiTietSanPham from '../SanPham/ChiTietSP';
 import DanhSachThuongHieu from '../ThuongHieu/DanhSachThuongHieu';
-import ThemThuongHieu from '../ThuongHieu/ThemThuongHieu';
+import DanhSachSanPhamThuongHieu from '../ThuongHieu/DanhSach_spTH';
 import ChiTietThuongHieu from '../ThuongHieu/ChiTietThuongHieu';
 import DanhSachKhachHang from '../DanhSachKhachHang';
 import BaoCao from '../BaoCao';
@@ -252,8 +252,8 @@ function QuanLiTT() {
   
                 <Routes>
                     <Route path="thuonghieu" element={<DanhSachThuongHieu />} />
-                    <Route path="thuonghieu/ThemThuongHieu" element={<ThemThuongHieu />} />
                     <Route path="thuonghieu/chitiet/:id" element={<ChiTietThuongHieu />} />
+                    <Route path="thuonghieu/sanpham/:id" element={<DanhSachSanPhamThuongHieu />} />
                     <Route path="NhaCungCap" element={<NhaCungCap />} />
                     <Route path='NhaCungCap/ChiTiet/:id' element={<ChiTietNhaCungCap/>} />
                     <Route path='PhieuNhapHang' element={<PhieuNhapHang/>} />

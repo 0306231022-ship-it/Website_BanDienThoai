@@ -271,27 +271,45 @@ export default class ThuongHieuController{
         })
      }
     }
-    static async laysp_thuonghieu(req,res){
-         const id = req.query.id|| null;
-         const page=req.query.page || null ;
-         const limit = parseInt(req.query.limit) || 2;
-         const offset = (page - 1) * limit;
-            if(!id){
-                return res.json({
-                    Status:true,
-                    message:'Vui lòng kiểm tra lại thông tin gửi đi!'
-                })
-            }
-            const kiemtra = await ThuongHieuModel.kiemtraid(id);
-            if(!kiemtra){
-                return res.json({
-                    Status:true,
-                    message:'Vui lòng kiểm tra lại thông tin gửi đi!'
-                })
-            }
-         const ketqqua = await ThuongHieuModel.laysp_thuonghieu(offset,limit,id);
-         return res.json({ketqqua});
+static async laysp_thuonghieu(req, res) {
+    try {
+        const id = req.query.id || null;
+        const page = Math.max(1, parseInt(req.query.page) || 1);
+        const search = req.query.search?.trim() || "";
+        const limit = Math.max(1, parseInt(req.query.limit) || 10);
+        const offset = (page - 1) * limit;
+
+        if (!id) {
+            return res.json({
+                Status: true,
+                message: 'Vui lòng kiểm tra lại thông tin gửi đi!'
+            });
+        }
+
+        const kiemtra = await ThuongHieuModel.kiemtraid(id);
+        if (!kiemtra) {
+            return res.json({
+                Status: true,
+                message: 'Vui lòng kiểm tra lại thông tin gửi đi!'
+            });
+        }
+
+        let ketqqua;
+        if (search) {
+            ketqqua = await ThuongHieuModel.laysp_thuonghieu_search(offset, limit, id, search);
+        } else {
+            ketqqua = await ThuongHieuModel.laysp_thuonghieu(offset, limit, id);
+        }
+
+        return res.json({ ketqqua });
+    } catch (error) {
+        console.error('Lỗi laysp_thuonghieu:', error);
+        return res.status(500).json({
+            Status: true,
+            message: 'Lỗi máy chủ, vui lòng thử lại!'
+        });
     }
+}
     static async lay_ds_thuonghieu(req,res){
         try {
             const thuonghieu = await ThuongHieuModel.lay_ds_thuonghieu();

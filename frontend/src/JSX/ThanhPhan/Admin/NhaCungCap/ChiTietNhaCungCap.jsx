@@ -25,13 +25,13 @@ function ChiTietNhaCungCap() {
         const layDL = async () => {
             setloading(true);
             try {
-                const ketqua = await API.CallAPI(undefined, { url: `/admin/ChiTietNhaCungCap?id=${id}`, PhuongThuc: 2 });
+                const ketqua = await API.CallAPI(undefined, { url: `/admin/ChiTietNhaCungCap?id=${id}&TrangThai=${1}`, PhuongThuc: 2 });
                 if (ketqua.Status) {
                     seterr(ketqua.message);
                     setloading(false);
                     return;
                 };
-                if (ketqua) {
+                if (ketqua.ThanhCong) {
                     setdulieu(ketqua.DuLieu);
                     setTongPhieuNhap(ketqua.TongPhieuNhap?.TotalPhieuNhap);
                     setTongThuNhap(ketqua.TongThuNhap);

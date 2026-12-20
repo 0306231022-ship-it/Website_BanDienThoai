@@ -64,7 +64,6 @@ function ChinhSuaTen({DuLieu , url}) {
       if (ketqua.ThanhCong) {
         setLoading(false);
         setOk(ketqua.message);
-        //GetTTwebsite();
         return;
       }
     } catch (error) {

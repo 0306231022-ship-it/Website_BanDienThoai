@@ -9,7 +9,7 @@ function ChinhSuaLoGo({DuLieu , url}) {
   const [LoiValidate, setLoi] = useState({});
   const [ok, setok] = useState('');
   const [loading, setLoading] = useState(false); 
-  const LoGoServer = DuLieu?.DuLieu;
+  const LoGoServer = DuLieu?.avatar;
 
   const handleMultipleFilesChange = (e) => {
     const selectedFiles = Array.from(e.target.files);
@@ -64,7 +64,6 @@ function ChinhSuaLoGo({DuLieu , url}) {
 
       if (ketqua.ThanhCong) {
         setok(ketqua.message);
-        //GetTTwebsite();
         return;
       }
     } catch (error) {

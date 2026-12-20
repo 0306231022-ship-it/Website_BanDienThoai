@@ -51,11 +51,11 @@ adminRouter.post('/ChinhSuaTenUS', CapQuyen(1), upload.none(),  [
 // PHẦN I : ĐỊNH NGHĨA ROUTE POST
 //=========================================
 // Xử lí thương hiệu
-adminRouter.post('/ThemThuongHieu', createUpload('thuonghieu').any(),ThuongHieuController.ThemThuongHieu);
-adminRouter.post('/SuaAnhThuongHieu', createUpload('thuonghieu').any(), ThuongHieuController.SuaAnhThuongHieu);
-adminRouter.post('/SuaTenThuongHieu', upload.none(), ThuongHieuController.SuaTenThuongHieu);
-adminRouter.post('/SuaMoTathuongHieu', upload.none(),ThuongHieuController.SuaMoTathuongHieu );
-adminRouter.post('/ChinhSuaTrangThai', upload.none(), ThuongHieuController.ChinhSuaTrangThai);
+adminRouter.post('/ThemThuongHieu', createUpload('thuonghieu').any(),CapQuyen(1), ThuongHieuController.ThemThuongHieu);
+adminRouter.post('/SuaAnhThuongHieu', createUpload('thuonghieu').any(), CapQuyen(1), ThuongHieuController.SuaAnhThuongHieu);
+adminRouter.post('/SuaTenThuongHieu', upload.none(), CapQuyen(1), ThuongHieuController.SuaTenThuongHieu);
+adminRouter.post('/SuaMoTathuongHieu', upload.none(),CapQuyen(1),ThuongHieuController.SuaMoTathuongHieu );
+adminRouter.post('/ChinhSuaTrangThai', upload.none(), CapQuyen(1), ThuongHieuController.ChinhSuaTrangThai);
 
 //=========================================
 // Xử lí nhà cung cấp 

@@ -13,6 +13,7 @@ import HoaDon from "./HoaDon";
 import TongQuan from "./TongQuan";
 import useQuanLiDangNhap from '../../../hook/KiemTraDangNhap';
 import { useModalContext } from "../../../CONTEXT/QuanLiModal";
+import * as fun from '../../../JS/FUNCTONS/function';
 
 function TrangChuNguoiDung() {
     const [thongTinNguoiDung, setThongTinNguoiDung] = useState(null);
@@ -102,13 +103,27 @@ function TrangChuNguoiDung() {
                         <div className="bg-white rounded-[2rem] shadow-xl shadow-gray-200/60 p-6 sticky top-24 border border-gray-100">
                             {/* Profile Section */}
                             <div className="flex flex-col items-center text-center pb-8 border-b border-gray-100 mb-6">
-                                <div className="relative group cursor-pointer">
+                                <div onClick={() => OpenMoDal({ avatar: thongTinNguoiDung?.AVATAR },{TenTrang:'SuaAnhThuongHieu', url:`/NguoiDung/ChinhSuaAnhNguoiDung?TrangThai=${0}`})} className="relative group cursor-pointer w-24 h-24">
                                     <img
-                                        src={`https://ui-avatars.com/api/?name=${encodeURIComponent(tenHienThi)}&background=DC2626&color=fff&size=128&bold=true`}
+                                        src={fun.getImageUrl(thongTinNguoiDung?.AVATAR)}
                                         className="w-24 h-24 rounded-3xl object-cover shadow-lg shadow-red-200/70 group-hover:scale-105 transition-transform duration-300"
                                         alt="Avatar"
                                     />
-                                    <div className="absolute -bottom-2 -right-2 bg-white p-1.5 rounded-xl shadow-md border border-gray-100">
+                                    <div className="absolute inset-0 bg-black/40 rounded-3xl opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 flex flex-col items-center justify-center text-white">
+                                        <svg 
+                                            xmlns="http://www.w3.org/2000/svg" 
+                                            className="w-6 h-6 mb-1" 
+                                            fill="none" 
+                                            viewBox="0 0 24 24" 
+                                            stroke="currentColor" 
+                                            strokeWidth={2}
+                                        >
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                        <span className="text-[11px] font-medium">Đổi ảnh</span>
+                                    </div>
+                                    <div className="absolute -bottom-2 -right-2 z-10 bg-white p-1.5 rounded-xl shadow-md border border-gray-100">
                                         <div className="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
                                     </div>
                                 </div>

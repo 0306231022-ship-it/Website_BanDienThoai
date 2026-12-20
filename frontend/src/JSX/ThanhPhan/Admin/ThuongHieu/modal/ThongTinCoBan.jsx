@@ -54,7 +54,7 @@ function ThongTinCoBan({ DuLieu }) {
           <i className="fa-solid fa-chevron-right text-gray-300 group-hover:translate-x-1 transition-transform"></i>
         </button>
         <button disabled={DuLieu.TrangThai !==1} onClick={() => OpenMoDal({
-          DuLieu: DuLieu.LoGo,
+          avatar: DuLieu.LoGo,
           id:DuLieu.id,
         },{
           TenTrang: 'SuaAnhThuongHieu',

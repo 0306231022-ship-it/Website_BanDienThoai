@@ -24,7 +24,7 @@ function ChinhSuaEmailVaSdt({ DuLieu }) {
           onClick={() =>
             OpenMoDal(
               { DuLieu: DuLieu?.email },
-              { TenTrang: "ChinhSuaEmail", url: "/NguoiDung/ChinhSuaEmailNguoiDung" }
+              { TenTrang: "ChinhSuaEmail", url: `/NguoiDung/ChinhSuaEmailNguoiDung?TrangThai=${DuLieu?.TrangThai}` }
             )
           }
           className="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-100 rounded-2xl transition-all group"
@@ -52,7 +52,7 @@ function ChinhSuaEmailVaSdt({ DuLieu }) {
           onClick={() =>
             OpenMoDal(
               { DuLieu: DuLieu?.sdt },
-              { TenTrang: "ChinhSuaSDT", url: "/NguoiDung/ChinhSuaSdtNguoiDung" }
+              { TenTrang: "ChinhSuaSDT", url: `/NguoiDung/ChinhSuaSdtNguoiDung?TrangThai=${DuLieu?.TrangThai}` }
             )
           }
           className="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-blue-50 border border-gray-100 rounded-2xl transition-all group"

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import * as API from '../../../JS/API/API';
 import * as fun from '../../../JS/FUNCTONS/function';
 
-function DoiMatKhau() {
+function DoiMatKhau({DuLieu}) {
   const [formData, setFormData] = useState({
     matKhauCu: '',
     matKhauMoi: '',
@@ -88,7 +88,7 @@ function DoiMatKhau() {
 
       const ketqua = await API.CallAPI(DuLieuGui, {
         PhuongThuc: 1,
-        url: '/NguoiDung/DoiMatKhau',
+        url: `/NguoiDung/DoiMatKhau?TrangThai=${DuLieu?.TrangThai}`,
       });
 
       if (ketqua.Validate) {

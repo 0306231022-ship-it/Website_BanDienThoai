@@ -1,22 +1,28 @@
 import jwt from 'jsonwebtoken';
 
 const authMiddleware = (req, res, next) => {
-    const trangthai = parseInt(req.query.TrangThai);
+    const trangthai = req.query.TrangThai;
     let token = null;
-    if (trangthai === 0) {
+    if (trangthai === '0') {
         token = req.cookies.token_nguoidung;
-    } else if (trangthai === 1) {
+    } else if (trangthai === '1') {
         token = req.cookies.token_admin;
-    } else {
-        token = req.cookies.token_nguoidung || req.cookies.token_admin;
+    } else if (trangthai === 'N/A') {
+        token = 'N/A';
     }
-    if (!token) {
+    if (token=== undefined || token === null) {
         return res.json({
             ThanhCong: false,
             message: 'Chưa đăng nhập'
         });
     }
     try {
+        if (token === 'N/A') {
+            req.user = { id: 'N/A' };
+            req.token = token;
+            next();
+            return;
+        }
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         req.user = decoded; 
         req.token = token;

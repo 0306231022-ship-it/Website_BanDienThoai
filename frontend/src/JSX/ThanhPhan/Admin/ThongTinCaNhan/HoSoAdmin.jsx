@@ -31,15 +31,12 @@ function HoSo() {
                         <Link to="#" className="text-indigo-600 hover:text-indigo-700 hover:underline font-medium ml-1 transition">Tìm hiểu thêm</Link>
                     </p>
                 </header>
-
-                {/* 2. TRANG CÁ NHÂN */}
                 <main className="bg-white p-6 rounded-xl shadow-md mt-6 border border-gray-100">
                     <h3 className="text-xl font-bold text-gray-800 border-b pb-3 mb-3">
                         <i className="fa-solid fa-circle-user mr-2"></i> Trang cá nhân
                     </h3>
-
                     <button 
-                        onClick={() => OpenMoDal({ avatar: TTCaNhan?.AVATAR, TEN: TTCaNhan?.HOTEN },{TenTrang:'logo'})}
+                        onClick={() => OpenMoDal({ avatar: TTCaNhan?.AVATAR, TEN: TTCaNhan?.HOTEN, TrangThai: 1 },{TenTrang:'logo'})}
                         className="flex items-center justify-between w-full py-3 px-3 rounded-xl hover:bg-indigo-50 cursor-pointer transition duration-200 ease-in-out group"
                     >
                         <div className="flex items-center space-x-4">
@@ -70,7 +67,7 @@ function HoSo() {
 
   {/* 1. THÔNG TIN LIÊN HỆ */}
   <button 
-    onClick={() => OpenMoDal({ email: TTCaNhan?.EMAIL, sdt: TTCaNhan?.SDT }, { TenTrang: 'EmailVaSdt' })} 
+    onClick={() => OpenMoDal({ email: TTCaNhan?.EMAIL, sdt: TTCaNhan?.SDT, TrangThai: 1 }, { TenTrang: 'EmailVaSdt' })} 
     className="flex justify-between items-center w-full py-4 px-3 rounded-xl hover:bg-gray-50 transition group border-b border-gray-100"
   >
     <div className="flex flex-col items-start text-left">

@@ -2,26 +2,18 @@ import React, { useState, useEffect } from 'react';
 import * as API from '../../../JS/API/API';
 import * as fun from '../../../JS/FUNCTONS/function';
 
-function QuenMatKhau({ DuLieu, urlSendOtp, urlResetPassword }) {
-  // Bước 1: Nhập Email | Bước 2: Nhập OTP & Mật khẩu mới
+function QuenMatKhau({ DuLieu}) {
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState(DuLieu?.email || '');
   const [otp, setOtp] = useState('');
   const [matKhauMoi, setMatKhauMoi] = useState('');
   const [xacNhanMatKhau, setXacNhanMatKhau] = useState('');
-
-  // Trạng thái đếm ngược gửi lại OTP (60s)
   const [countdown, setCountdown] = useState(0);
-
-  // Toggle ẩn/hiện mật khẩu
   const [showPassword, setShowPassword] = useState({ moi: false, xacNhan: false });
-
   const [err, setErr] = useState('');
   const [errValidate, setErrValidate] = useState({});
   const [ok, setOk] = useState('');
   const [loading, setLoading] = useState(false);
-
-  // Đếm ngược gửi lại OTP
   useEffect(() => {
     let timer;
     if (countdown > 0) {
@@ -29,23 +21,32 @@ function QuenMatKhau({ DuLieu, urlSendOtp, urlResetPassword }) {
     }
     return () => clearInterval(timer);
   }, [countdown]);
-
-  // BƯỚC 1: GỬI MÃ OTP VỀ EMAIL
-  const handleSendOTP = async (e) => {
-    if (e) e.preventDefault();
-    if (!email.trim()) return;
-
+  const handleSendOTP = async () => {
     setLoading(true);
     setErr('');
     setOk('');
     setErrValidate({});
+    if (!email.trim()) {
+      setErr('Vui lòng nhập địa chỉ Email!');
+      setLoading(false);
+      return;
+    }
+    const kiemtra = await fun.validateEmail(email);
+    if (!kiemtra) {
+      setErr('Địa chỉ Email không hợp lệ!');
+      setLoading(false);
+      return;
+    }
+
 
     try {
-      const DuLieuGui = fun.objectToFormData({ email: email, TrangThai: 1 });
+      const DuLieuGui = fun.objectToFormData({ email: email, TrangThai: 0 });
       const ketqua = await API.CallAPI(DuLieuGui, {
         PhuongThuc: 1,
-        url: urlSendOtp || '/NguoiDung/XacThuc_email',
+        url: `/NguoiDung/XacThuc_email?TrangThai=${DuLieu?.TrangThai || 0}`,
       });
+      alert(JSON.stringify(ketqua));
+
 
       if (ketqua.Validate) {
         const errorsFromServer = {};
@@ -60,18 +61,15 @@ function QuenMatKhau({ DuLieu, urlSendOtp, urlResetPassword }) {
         setErr(ketqua.message || 'Email không tồn tại trong hệ thống!');
         return;
       }
-
       setOk('Mã OTP đã được gửi đến Email của bạn!');
-      setStep(2); // Chuyển sang bước nhập OTP & Mật khẩu mới
-      setCountdown(60); // Bắt đầu đếm ngược 60 giây
+      setStep(2);
+      setCountdown(60);
     } catch (error) {
       setErr('Đã xảy ra lỗi khi gửi mã OTP. Vui lòng thử lại!');
     } finally {
       setLoading(false);
     }
   };
-
-  // BƯỚC 2: XÁC THỰC OTP VÀ ĐẶT LẠI MẬT KHẨU
   const handleResetPassword = async (e) => {
     e.preventDefault();
     setErr('');
@@ -135,7 +133,7 @@ function QuenMatKhau({ DuLieu, urlSendOtp, urlResetPassword }) {
 
       {/* ==================== BƯỚC 1: NHẬP EMAIL ==================== */}
       {step === 1 && (
-        <form onSubmit={handleSendOTP} className="space-y-4">
+        <div className="space-y-4">
           <p className="text-xs text-gray-500 leading-relaxed">
             Nhập địa chỉ Email đã đăng ký tài khoản. Chúng tôi sẽ gửi mã OTP gồm 6 chữ số để xác thực.
           </p>
@@ -175,7 +173,7 @@ function QuenMatKhau({ DuLieu, urlSendOtp, urlResetPassword }) {
           )}
 
           <button
-            type="submit"
+            onClick={handleSendOTP}
             disabled={loading || !email.trim()}
             className={`w-full py-3 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm ${
               loading || !email.trim()
@@ -195,7 +193,7 @@ function QuenMatKhau({ DuLieu, urlSendOtp, urlResetPassword }) {
               </>
             )}
           </button>
-        </form>
+        </div>
       )}
 
       {/* ==================== BƯỚC 2: NHẬP OTP & ĐẶT MẬT KHẨU MỚI ==================== */}

@@ -1,27 +1,32 @@
-import { LayThongTinNguoiDung, KiemTra } from '../../../hook/KiemTraDangNhap';
+import useQuanLiDangNhap from '../../../hook/KiemTraDangNhap';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import * as ThongBao from '../../../JS/FUNCTONS/ThongBao';
 
 function TongQuan() {
   const [thongTinNguoiDung, setThongTinNguoiDung] = useState(null);
+  const {KiemTraDangNhap } = useQuanLiDangNhap();
   const navgate = useNavigate();
-
-  /*useEffect(() => {
+  useEffect(() => {
     const kiemTraDangNhap = async () => {
-      const isLoggedIn = await KiemTra();
-      if (isLoggedIn) {
-        const thongTinNguoiDung = await LayThongTinNguoiDung();
-        setThongTinNguoiDung(thongTinNguoiDung);
-      } else {
-        setThongTinNguoiDung(null);
+      try {
+        const ketqua = await KiemTraDangNhap(0);
+        if(ketqua?.ThanhCong) {
+          const userInfo = Array.isArray(ketqua?.DuLieu) ? ketqua?.DuLieu[0] : ketqua?.DuLieu;
+          setThongTinNguoiDung(userInfo);
+        } else {
+          ThongBao.ThongBao_Loi('Bạn chưa đăng nhập. Vui lòng đăng nhập để tiếp tục!');
+          navgate('/');
+        }
+      } catch (error) {
+        console.error('Lỗi khi kiểm tra đăng nhập:', error);
+        ThongBao.ThongBao_Loi('Đã xảy ra lỗi khi kiểm tra đăng nhập. Vui lòng thử lại!');
         navgate('/');
-        ThongBao.ThongBao_CanhBao("Vui lòng đăng nhập để truy cập trang này.");
       }
     };
     kiemTraDangNhap();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);*/
+  }, []);
 
   return (
     <div className="space-y-8">
