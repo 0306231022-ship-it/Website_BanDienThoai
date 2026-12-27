@@ -5,8 +5,6 @@ import * as fun from '../../../JS/FUNCTONS/function';
 
 function ChinhSuaSo({ DuLieu, url }) {
 
-  
-  // Ánh xạ dữ liệu đầu vào
   const stkCu = DuLieu?.DuLieu;
   const id = DuLieu?.id;
 
@@ -60,7 +58,6 @@ function ChinhSuaSo({ DuLieu, url }) {
       const FormData = fun.objectToFormData({ So: soTaiKhoan, id: id || null });
 
       const ketqua = await API.CallAPI(FormData, { PhuongThuc: 1, url: url });
-    
       if (ketqua.Status) {
         setErr(ketqua.message);
         setLoading(false);

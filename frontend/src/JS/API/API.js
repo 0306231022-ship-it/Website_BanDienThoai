@@ -30,7 +30,6 @@ export async function CallAPI(dulieu = null, yeucau) {
             Authorization: `Bearer ${yeucau.token}`
         };
     }
-
     try {
         const response = await fetch(DuongDan, options);
         if (!response.ok) {
@@ -40,13 +39,11 @@ export async function CallAPI(dulieu = null, yeucau) {
                 message: `Lỗi HTTP ${response.status}: ${errorText.substring(0, 50)}...`
             };
         }
-
         return await response.json();
     } catch (error) {
-        console.log(error)
-        //đây sẽ là debug sau này hoàn tất sẽ trả về tin nhắn
-       return {
-            status : true,
+        console.error(error);
+        return {
+            ThanhCong: false,
             message: error.message || String(error),
        }
     }

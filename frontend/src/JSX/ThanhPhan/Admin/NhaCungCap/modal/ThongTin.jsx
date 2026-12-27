@@ -15,7 +15,6 @@ function ThongTinChung({ DuLieu }) {
     try {
       const formdata = fun.objectToFormData({TrangThai : trangthai , id:DuLieu.DuLieu.IDNCC});
       const ketqua = await API.CallAPI(formdata ,{PhuongThuc:1 , url:url});
-      alert(JSON.stringify(ketqua));
       if(ketqua.status){
         ThongBao.ThongBao_Loi(ketqua.message);
         return;

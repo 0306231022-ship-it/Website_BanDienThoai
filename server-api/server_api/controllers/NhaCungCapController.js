@@ -85,6 +85,7 @@ export default class NhaCungCapController{
             body('So')
                 .trim().notEmpty().withMessage('Số điện thoại không được bỏ trống!')
                 .matches(/^(0[3|5|7|8|9])[0-9]{8}$/).withMessage('Số điện thoại không đúng định dạng Việt Nam (10 số)')
+                .isLength({ min: 10 }).withMessage('Số điện thoại phải 10 ký tự!')
                 .run(req),
             body('id')
                 .trim().notEmpty().withMessage('ID nhà cung cấp không được bỏ trống!')
@@ -127,14 +128,15 @@ export default class NhaCungCapController{
             }
     }
     static async CapNhatEmail(req,res){
-        const { Email } = req.body;
+        const { Ten } = req.body;
         const id = req.body.id || null;
         await Promise.all([
-            body('Email')
-                .trim().notEmpty().withMessage('Email không được bỏ trống!')
-                .isEmail().withMessage('Địa chỉ Email không đúng định dạng (ví dụ: example@gmail.com)') 
-                .normalizeEmail()
-                .run(req),
+            body('Ten')
+                .trim()
+    .notEmpty().withMessage('Email không được bỏ trống!')
+    .isEmail().withMessage('Địa chỉ Email không đúng định dạng (ví dụ: example@gmail.com)')
+    .normalizeEmail()
+    .run(req),
             body('id')
                 .trim().notEmpty().withMessage('ID nhà cung cấp không được bỏ trống!')
                 .isLength({ max: 20 }).withMessage('ID nhà cung cấp không được quá 20 ký tự!')
@@ -150,12 +152,12 @@ export default class NhaCungCapController{
         const errors = validationResult(req);
             if (!errors.isEmpty()) {
                 return res.json({
-                    Validate: true,
+                   Validate: true,
                     errors: errors.array()
                 });
             }
             try {
-                const CapNhat = await NhaCungCapModel.CapNhatEmail(Email, id);
+                const CapNhat = await NhaCungCapModel.CapNhatEmail(Ten, id);
                 if (CapNhat) {
                     return res.json({
                         ThanhCong: true,
@@ -163,7 +165,7 @@ export default class NhaCungCapController{
                     });
                 } else {
                     return res.json({
-                        ThanhCong: false,
+                        Status: true,
                         message: 'Cập nhật email nhà cung cấp thất bại!'
                     });
                 }
@@ -206,6 +208,13 @@ export default class NhaCungCapController{
                 });
              }
              try {
+                const kiemtra = await NhaCungCapModel.kiemtraid(id);
+                if(!kiemtra){
+                    return res.json({
+                        Status:true,
+                        message:'Hệ thống không tìm thấy nhà cung cấp!'
+                    })
+                }
                 const [NhaCungCap , TongPhieuNhap , TongThuNhap] = await Promise.all([
                     NhaCungCapModel.layChiTiet(id),
                     PhieuNhapModel.Tong_PhieuNhap_Theo_IDNCC(id),

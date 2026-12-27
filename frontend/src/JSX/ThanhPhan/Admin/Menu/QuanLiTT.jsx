@@ -17,11 +17,13 @@ import XemThongTinWebsite from '../CaiDatWebsite/XemCaiDat';
 import HoSo from '../ThongTinCaNhan/HoSoAdmin';
 import Xem from '../XemBinhLuan';
 import NhaCungCap from '../NhaCungCap/DanhSachNhaCC';
+import ChiTietNhaCungCap from '../NhaCungCap/ChiTietNhaCungCap';
+import DanhSachSanPhamNCC from '../NhaCungCap/DanhSachSP_ncc';
 import PhieuNhapHang from '../SanPham/PhieuNhapHang';
 import ThemPhieuNhap from '../SanPham/ThemPhieuNhap';
 import HoaDonNhapKho from '../SanPham/HoaDonNhapHang';
 import ThungRacSanPham from '../SanPham/ThungRacSanPham';
-import ChiTietNhaCungCap from '../NhaCungCap/ChiTietNhaCungCap';
+
 import ChiTietPhieu from '../SanPham/ChiTietPhieu';
 import DanhSachBanner from '../QuanLiBanner/DanhSachBanner';
 import ThemBanner from '../QuanLiBanner/ThemBanner';
@@ -256,6 +258,8 @@ function QuanLiTT() {
                     <Route path="thuonghieu/sanpham/:id" element={<DanhSachSanPhamThuongHieu />} />
                     <Route path="NhaCungCap" element={<NhaCungCap />} />
                     <Route path='NhaCungCap/ChiTiet/:id' element={<ChiTietNhaCungCap/>} />
+                    <Route path='NhaCungCap/PhieuNhap/:id' element={<DanhSachSanPhamNCC/>} />
+                    {/*Chưa sữa bên dưới*/}
                     <Route path='PhieuNhapHang' element={<PhieuNhapHang/>} />
                     <Route path='PhieuNhapHang/themPhieuNhap' element={<ThemPhieuNhap/>} />
                     <Route path='PhieuNhapHang/themPhieuNhap/:id' element={<ThemPhieuNhap/>} />

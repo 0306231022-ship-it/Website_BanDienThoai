@@ -3,6 +3,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import * as API from '../../../../JS/API/API';
 import * as fun from '../../../../JS/FUNCTONS/function';
 import * as ThongBao from '../../../../JS/FUNCTONS/ThongBao';
+import useQuanLiDangNhap from '../../../../hook/KiemTraDangNhap';
 function ThemPhieuNhap() {
     const { id } = useParams();
     const [errID, seterrID] = useState('')
@@ -13,6 +14,8 @@ function ThemPhieuNhap() {
     const [loading, setLoading] = useState(false);
     const [previewUrls, setPreviewUrls] = useState([]);
     const fileInputRef = useRef(null);
+    const { KiemTraDangNhap } = useQuanLiDangNhap();
+    const [NguoiNhap, setNguoiNhap] = useState('');
     const [thongTinPhieu, setThongTinPhieu] = useState({
         NhaCungCap: '',
         GhiChu: '',
@@ -46,12 +49,14 @@ function ThemPhieuNhap() {
         setLoading(true);
         const LayDL = async () => {
             try {
-                const [KetQuaThuongHieu, ketQuaNhaCungCap] = await Promise.all([
-                    API.CallAPI(undefined, { url: '/admin/laythuonghieu', PhuongThuc: 2 }),
-                    API.CallAPI(undefined, { url: '/admin/laynhacchoatdong', PhuongThuc: 2 }),
+                const [KetQuaThuongHieu, ketQuaNhaCungCap, nguoiNhapResult] = await Promise.all([
+                    API.CallAPI(undefined, { url: '/admin/laythuonghieu?TrangThai=1', PhuongThuc: 2 }),
+                    API.CallAPI(undefined, { url: '/admin/laynhacchoatdong?TrangThai=1', PhuongThuc: 2 }),
+                    KiemTraDangNhap(1)
                 ]);
                 if (KetQuaThuongHieu.ThanhCong) setDanhSachThuongHieu(KetQuaThuongHieu.DuLieu);
                 if (ketQuaNhaCungCap.ThanhCong) setDanhSachNhaCungCap(ketQuaNhaCungCap.DuLieu);
+                if (nguoiNhapResult.ThanhCong) setNguoiNhap(nguoiNhapResult.DuLieu.HOTEN);
 
             } catch (error) {
                 setErr('Đã có lỗi xảy ra! Vui lòng thực hiện sau.');
@@ -68,7 +73,7 @@ function ThemPhieuNhap() {
         const kiemtra = async () => {
             if (id) {
                 try {
-                    const kiemtra = await API.CallAPI(undefined, { PhuongThuc: 2, url: `/admin/kiemtra_id_ncc?id=${id}` });
+                    const kiemtra = await API.CallAPI(undefined, { PhuongThuc: 2, url: `/admin/kiemtra_id_ncc?id=${id}&TrangThai=1` });
                     if (kiemtra.kiemtra) {
                         setLoading(false)
                         setThongTinPhieu((prev) => {
@@ -101,6 +106,7 @@ function ThemPhieuNhap() {
         setSanPhamForm(initialProductState);
         setPreviewUrls([]);
     }
+    
 
     const ThemHinhAnh = (e) => {
         const files = Array.from(e.target.files);
@@ -390,7 +396,7 @@ function ThemPhieuNhap() {
                     </div>
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">Nhân viên nhập</label>
-                        <input type="text" value={ ''} readOnly className="w-full bg-gray-100 border-gray-300 rounded-md p-2 text-gray-500 cursor-not-allowed border" />
+                        <input type="text" value={ `${NguoiNhap}` } readOnly className="w-full bg-gray-100 border-gray-300 rounded-md p-2 text-gray-500 cursor-not-allowed border" />
                     </div>
                     <div className="col-span-1 md:col-span-4 mt-2">
                         <label className="block text-sm font-medium text-gray-700 mb-1">Ghi chú phiếu nhập</label>

@@ -24,7 +24,7 @@ function ChiTietPhieu() {
                     seterr('Không tồn tại id!');
                     return;
                 }
-                const KetQua = await API.CallAPI(undefined, { url: `/admin/ChiTietPhieuNhap?id=${id}`, PhuongThuc: 2 });
+                const KetQua = await API.CallAPI(undefined, { url: `/admin/ChiTietPhieuNhap?id=${id}&TrangThai=1`, PhuongThuc: 2 });
                 if (KetQua && KetQua.ThanhCong) {
                     setDuLieuCungCap(KetQua.dulieu?.nhacungcap || {});
                     setNguoiNhap(KetQua.dulieu?.nguoidung || {});

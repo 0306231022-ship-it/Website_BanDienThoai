@@ -38,7 +38,7 @@ function ThongTinHeThong({ DuLieu }) {
                 
                 {/* ITEM 1: TÊN HIỂN THỊ */}
                 <button 
-                    onClick={() => OpenMoDal({ DuLieu: defaultData.Ten, id: defaultData.id }, { TenTrang: 'ChinhSuaTen', url: '/admin/ChinhSuaTenNhaCungCap' })} 
+                    onClick={() => OpenMoDal({ DuLieu: defaultData.Ten, id: defaultData.id }, { TenTrang: 'ChinhSuaTen', url: '/admin/ChinhSuaTenNhaCungCap?TrangThai=1' })} 
                     className="w-full flex items-center p-3 bg-slate-50 border border-slate-100 rounded-xl transition-all group hover:bg-white hover:shadow-md hover:border-blue-200 hover:scale-[1.01]"
                 >
                     <div className="w-10 h-10 bg-white shadow-sm text-blue-500 rounded-lg flex items-center justify-center border border-slate-100 group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300 shrink-0">

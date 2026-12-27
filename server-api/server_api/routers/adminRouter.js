@@ -4,7 +4,6 @@ import CanhanADController from "../controllers/CaNhanADController.js";
 import authMiddleware from "../middleware/auth.js";
 import createUpload from '../middleware/upload.js';
 import multer from "multer";
-import { body, validationResult } from "express-validator";
 import ThuongHieuController from "../controllers/ThuongHieuController.js";
 import NhaCungCapController from "../controllers/NhaCungCapController.js";
 import PhieuNhapController from "../controllers/PhieuNhapController.js";
@@ -15,7 +14,8 @@ import MaGiamGiaController from "../controllers/MaGiamGiaController.js";
 import {CapQuyen} from '../middleware/CapQuyen.js';
 const adminRouter = Router();
 const upload = multer();
-//==========================================
+// PHẦN I : ĐỊNH NGHĨA ROUTE POST
+//=========================================
 // xử lí thông tin website
 adminRouter.post('/ThongTinWebsite', adminController.LayWebsite);
 adminRouter.post('/ChinhSuaTen', CapQuyen(1), upload.none(), adminController.CapNhatTen);
@@ -26,30 +26,7 @@ adminRouter.post('/ChinhSuaInstagram', CapQuyen(1), upload.none(), adminControll
 adminRouter.post('/ChinhSuaDiaChi', CapQuyen(1), upload.none(), adminController.CapNhatDiaChi);
 adminRouter.post('/ChinhSuaZalo', CapQuyen(1), upload.none(), adminController.CapNhatSoDienThoai);
 adminRouter.post('/ChinhSuaEmail', CapQuyen(1), upload.none(), adminController.CapNhatEmail);
-// ĐÃ SỬA TỚI ĐÂY
 
-//=========================================
-adminRouter.post('/ChinhSuaTenUS', CapQuyen(1), upload.none(),  [
-    body('Ten')
-    .notEmpty()
-    .withMessage('Vui lòng nhập đầy đủ thông tin!')
-    .isLength({max:50})
-    .withMessage('Vượt quá kí tự cho phép!'),
-],
-(req, res, next) => {
-     const errors = validationResult(req);
-     if (!errors.isEmpty()) {
-            return res.json({ Validate: true, errors: errors.array() });
-    }
-    next();
-}, CanhanADController.CapNhatTen);
-//========================================
-
-
-//bên trên chưa được chỉnh sửa
-
-// PHẦN I : ĐỊNH NGHĨA ROUTE POST
-//=========================================
 // Xử lí thương hiệu
 adminRouter.post('/ThemThuongHieu', createUpload('thuonghieu').any(),CapQuyen(1), ThuongHieuController.ThemThuongHieu);
 adminRouter.post('/SuaAnhThuongHieu', createUpload('thuonghieu').any(), CapQuyen(1), ThuongHieuController.SuaAnhThuongHieu);
@@ -59,38 +36,45 @@ adminRouter.post('/ChinhSuaTrangThai', upload.none(), CapQuyen(1), ThuongHieuCon
 
 //=========================================
 // Xử lí nhà cung cấp 
-adminRouter.post('/Themcc', authMiddleware , upload.none(), NhaCungCapController.ThemCungCap );
-adminRouter.post('/ChinhSuaSDT', authMiddleware , upload.none(), NhaCungCapController.CapNhatSDT);
-adminRouter.post('/ChinhSuaEmailNCC', authMiddleware , upload.none(), NhaCungCapController.CapNhatEmail);
-adminRouter.post('/ChinhSuaTenNhaCungCap' , authMiddleware , upload.none(),NhaCungCapController.CapNhatTen);
-adminRouter.post('/ChinhSuaMDDNhaCungCap', authMiddleware ,upload.none(),NhaCungCapController.CapNhatMaDinhDanh );
-adminRouter.post('/ChinhSuaDiaChiNhaCungCap', authMiddleware , upload.none(), NhaCungCapController.CapNhatDiaChi);
-adminRouter.post('/ChinhSuaMoTaNhaCungCap', authMiddleware , upload.none(),NhaCungCapController.CapNhatMoTa );
-adminRouter.post('/ChinhSuaTenNganHang' , authMiddleware , upload.none(), NhaCungCapController.CapNhatTenNganHang);
-adminRouter.post('/ChinhSuaSoTaiKhoan', authMiddleware , upload.none(), NhaCungCapController.CapNhatSoTaiKhoan);
-adminRouter.post('/ChinhSuaNguoiDaiDienNhaCungCap', authMiddleware , upload.none(), NhaCungCapController.CapNhatNguoiDaiDien);
-adminRouter.post('/CapNhat_TrangThai', authMiddleware , upload.none(), NhaCungCapController.CapNhatTrangThai);
+adminRouter.post('/ChinhSuaTenNhaCungCap' , CapQuyen(1), upload.none(),NhaCungCapController.CapNhatTen);
+adminRouter.post('/ChinhSuaSDT', CapQuyen(1), upload.none(), NhaCungCapController.CapNhatSDT);
+adminRouter.post('/ChinhSuaEmailNCC', CapQuyen(1), upload.none(), NhaCungCapController.CapNhatEmail);
+adminRouter.post('/Themcc', CapQuyen(1), upload.none(), NhaCungCapController.ThemCungCap );
+
+adminRouter.post('/ChinhSuaMDDNhaCungCap', CapQuyen(1),upload.none(),NhaCungCapController.CapNhatMaDinhDanh );
+adminRouter.post('/ChinhSuaDiaChiNhaCungCap', CapQuyen(1) , upload.none(), NhaCungCapController.CapNhatDiaChi);
+adminRouter.post('/ChinhSuaMoTaNhaCungCap', CapQuyen(1) , upload.none(),NhaCungCapController.CapNhatMoTa );
+adminRouter.post('/ChinhSuaTenNganHang' , CapQuyen(1) , upload.none(), NhaCungCapController.CapNhatTenNganHang);
+adminRouter.post('/ChinhSuaSoTaiKhoan', CapQuyen(1) , upload.none(), NhaCungCapController.CapNhatSoTaiKhoan);
+adminRouter.post('/ChinhSuaNguoiDaiDienNhaCungCap', CapQuyen(1) , upload.none(), NhaCungCapController.CapNhatNguoiDaiDien);
+adminRouter.post('/CapNhat_TrangThai', CapQuyen(1) , upload.none(), NhaCungCapController.CapNhatTrangThai);
 //=========================================
 // Xử lý Phiếu Nhập
+
 adminRouter.post('/ThemPhieuNhap',createUpload('sanpham').any(), authMiddleware,PhieuNhapController.ThemPhieuNhap);
 adminRouter.post('/khoiphuc_phieunhap' , authMiddleware , PhieuNhapController.khoiphuc_phieunhap);
 adminRouter.post('/xoa_phieunhap_theoid' , upload.none(), authMiddleware , PhieuNhapController.xoa_phieunhap_theoid);
 adminRouter.post('/xoa_tatca_phieunhap' , upload.none(), authMiddleware, PhieuNhapController.xoa_tatca_phieunhap );
 //========================================= );
-// xử lí sản phẩm 
+// xử lí sản phẩm
+
 adminRouter.post('/khoiphuc_sanpham' , authMiddleware , SanPhamController.khoiphuc_sanpham);
 adminRouter.post('/xoa_tatca_sanpham' , authMiddleware , SanPhamController.xoa_tatca_sanpham);
 //=========================================
 //xử lí flashsale
+
 adminRouter.post('/them_flashsale',upload.none(), authMiddleware, FlashSaleController.ThemFlashSale);
 //=========================================
 //xử lí đơn hàng
+
 adminRouter.post('/huy_donhang', upload.none(), authMiddleware, DonHangController.Huy_DonHang);
 //xử lí mã giảm giá
+
 adminRouter.post('/themmagg', upload.none(), authMiddleware, MaGiamGiaController.ThemMaGiamGia);
 //PHẦN II : ĐỊNH NGHĨA ROUTE GET
 //===========================================
 // xử lí sản phẩm
+
 adminRouter.get('/lay_ds_sanpham' , authMiddleware , SanPhamController.lay_ds_sanpham);
 adminRouter.get('/timkiem_sanpham', authMiddleware, SanPhamController.timkiem_sanpham);
 adminRouter.get('/CapNhat_TT_TT_SP' ,authMiddleware , SanPhamController.CapNhat_TT_TT_SP);
@@ -98,6 +82,7 @@ adminRouter.get('/sanpham_daxoa', authMiddleware,SanPhamController.sanpham_daxoa
 adminRouter.get('/TimKiem_sanpham_flash', authMiddleware, SanPhamController.TimKiem_sanpham_flash);
 //===========================================
 // xử lí thương hiệu
+
 adminRouter.get('/thuonghieu', authMiddleware, ThuongHieuController.LayDanhSachThuongHieu);
 adminRouter.get('/ChiTietThuongHieu', authMiddleware, ThuongHieuController.LayChiTietThuongHieu);
 adminRouter.get('/laythuonghieu' , authMiddleware , ThuongHieuController.layth );
@@ -105,7 +90,8 @@ adminRouter.get('/laysp_thuonghieu',authMiddleware,ThuongHieuController.laysp_th
 adminRouter.get('/lay_ds_thuonghieu', authMiddleware, ThuongHieuController.lay_ds_thuonghieu);
 //============================================
 //xử lí nhà cung cấp
-adminRouter.get('/layTTnhacungcap', authMiddleware, NhaCungCapController.LayDanhSachNhaCungCap);
+adminRouter.get('/layTTnhacungcap', CapQuyen(1), NhaCungCapController.LayDanhSachNhaCungCap);
+
 adminRouter.get('/ChiTietNhaCungCap' ,authMiddleware , NhaCungCapController.layChiTiet);
 adminRouter.get('/laydspn_idncc' ,authMiddleware, PhieuNhapController.LayPhieuNhap_theo_id_trang);
 adminRouter.get('/lay_sp_theo_id_ncc' ,authMiddleware,NhaCungCapController.lay_sp_theo_id_ncc);
@@ -113,21 +99,26 @@ adminRouter.get('/getTT_users', authMiddleware, PhieuNhapController.GetTTusers);
 adminRouter.get('/timkiem_sp_theo_idncc' , authMiddleware , NhaCungCapController.timkiem_sp_theo_idncc);
 //=========================================
 //xử lí phiếu nhập
+adminRouter.get('/PhieuNhap_nhacungcap', upload.none(), PhieuNhapController.PhieuNhap_nhacungcap);
+
 adminRouter.get('/timkiem_phieunhap_idncc' , authMiddleware , PhieuNhapController.timkiem_phieunhap_idncc);
 adminRouter.get('/layTTnhacchoatdong' , authMiddleware , PhieuNhapController.LayDS_NCC);
 adminRouter.get('/timkiem_phieunhap' , authMiddleware , PhieuNhapController.timkiem_phieunhap);
 adminRouter.get('/DuyetPhieuNhap', authMiddleware, PhieuNhapController.DuyetPhieuNhap);
 //=========================================
 // xử lí flashsale
+
 adminRouter.get('/danhsach_flashsale', authMiddleware, FlashSaleController.DanhSachFlashSale);
 //=========================================
 //XỬ LÍ ĐƠN HÀNG
+
 adminRouter.get('/danhsachdonhang', authMiddleware, DonHangController.DanhSachDonHang);
 adminRouter.get('/timkiem_donhang', authMiddleware, DonHangController.TimKiem_DonHang);
 adminRouter.get('/chitiet_donhang', authMiddleware, DonHangController.ChiTiet_DonHang);
 adminRouter.get('/duyet_donhang', authMiddleware, DonHangController.Duyet_DonHang);
 //=========================================
 //xử lí mã giảm giá
+
 adminRouter.get('/lay_ds_ma_giam_gia', authMiddleware, MaGiamGiaController.DanhSachMaGiamGia);
 //Bên dưới chưa được chỉnh sửa
 adminRouter.get('/getTT', authMiddleware, CanhanADController.GetTTusers );

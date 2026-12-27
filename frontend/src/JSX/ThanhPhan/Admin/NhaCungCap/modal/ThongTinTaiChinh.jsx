@@ -13,13 +13,8 @@ function ThongTinTaiChinh({ DuLieu }) {
 
     return (
         <div className="bg-white w-full h-full flex flex-col">
-            
-            {/* --- HEADER (Theme: Sky/Blue) --- */}
             <div className="relative pt-6 pb-4 px-4 flex flex-col items-center border-b border-slate-50">
-                {/* Gradient Background */}
                 <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-sky-50/80 to-white rounded-t-xl -z-10"></div>
-                
-                {/* Main Icon */}
                 <div className="relative group cursor-pointer mb-3">
                     <div className="w-16 h-16 bg-white rounded-2xl shadow-lg border border-slate-100 flex items-center justify-center text-sky-600 text-2xl transition-transform duration-300 group-hover:-translate-y-1">
                         <i className="fa-solid fa-building-columns"></i>
@@ -34,11 +29,7 @@ function ThongTinTaiChinh({ DuLieu }) {
                     <p className="text-slate-500 text-xs font-medium mt-1">Ngân hàng & Số tài khoản</p>
                 </div>
             </div>
-
-            {/* --- BODY --- */}
             <div className="flex-1 p-4 space-y-3 overflow-y-auto">
-                
-                {/* 1. TÊN NGÂN HÀNG */}
                 <button 
                     onClick={() => OpenMoDal(
                         { 
@@ -61,8 +52,6 @@ function ThongTinTaiChinh({ DuLieu }) {
                     </div>
                     <i className="fa-solid fa-pen-to-square text-slate-300 text-xs group-hover:text-sky-400 opacity-0 group-hover:opacity-100 transition-all"></i>
                 </button>
-
-                {/* 2. SỐ TÀI KHOẢN */}
                 <button 
                     onClick={() => OpenMoDal(
                         { 
@@ -79,15 +68,12 @@ function ThongTinTaiChinh({ DuLieu }) {
                     </div>
                     <div className="ml-3 text-left flex-1 min-w-0">
                         <span className="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">Số tài khoản</span>
-                        {/* Font-mono dùng cho số để dễ nhìn hơn */}
                         <span className="block text-sm font-bold text-slate-700 font-mono truncate group-hover:text-violet-700 transition-colors tracking-wide">
                             {financeData.SoTaiKhoan}
                         </span>
                     </div>
                     <i className="fa-solid fa-pen-to-square text-slate-300 text-xs group-hover:text-violet-400 opacity-0 group-hover:opacity-100 transition-all"></i>
                 </button>
-
-                 {/* 3. CHỦ TÀI KHOẢN (Tùy chọn thêm - để giao diện đỡ trống) */}
                  <button 
                     className="w-full flex items-center p-3 bg-slate-50 border border-slate-100 rounded-xl opacity-80 cursor-default"
                 >

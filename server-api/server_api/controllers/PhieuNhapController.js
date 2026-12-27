@@ -1,23 +1,42 @@
-import { hash, compare } from 'bcrypt';
-import jwt from 'jsonwebtoken';
 import PhieuNhapModal from '../models/PhieuNhapMoDel.js';
 import NhaCungCapModel from '../models/NhaCungCapModel.js';
 import { body, validationResult } from "express-validator";
 import { mapFilesByProduct } from '../function.js';
 
-
-const JWT_SECRET = process.env.JWT_SECRET;
-const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '1h';
-const PASSWORD_HASH_ROUNDS = parseInt(process.env.PASSWORD_HASH_ROUNDS) || 10;
-
 export default class PhieuNhapController{
-    static async generateToken(user){
-        return jwt.sign(
-            {id : user.id},
-            JWT_SECRET,
-            {expiresIn:JWT_EXPIRES_IN}
-        );
+    static async PhieuNhap_nhacungcap(req,res){
+        const id = req.query.id;
+        const page = req.query.page;
+        const linit = 10;
+        const offset = (page - 1) * linit;
+        if(!id){
+            return res.json({
+                ThanhCong:false,
+                message:'Vui lòng kiểm tra lại hệ thống dữ liệu!'
+            })
+        }
+        try {
+            const ketqua = await NhaCungCapModel.kiemtraid(id);
+            if(!ketqua) {
+                return res.json({
+                    ThanhCong:false,
+                    message:'Vui lòng kiểm tra lại thông tin dữ liệu!'
+                })
+            }
+            const nhacungcap = await PhieuNhapModal.PhieuNhap_nhacungcap(id,offset,linit);
+            return res.json({
+                ThanhCong:true,
+                dulieu: nhacungcap
+            })
+        } catch (error) {
+            console.error(error);
+            return res.json({
+                ThanhCong:false,
+                message:'Có lỗi xảy ra!'
+            })
+        }
     }
+    // chưa sửa bên dưới 27/12/2026
     static async layChiTietPN(req, res) {
         try {
             const id = req.query.id;

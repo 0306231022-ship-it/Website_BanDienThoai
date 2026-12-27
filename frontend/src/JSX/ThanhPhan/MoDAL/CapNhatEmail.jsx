@@ -4,7 +4,7 @@ import * as fun from '../../../JS/FUNCTONS/function';
 import * as ThongBao from '../../../JS/FUNCTONS/ThongBao';
 
 function ChinhSuaEmail({ DuLieu, url }) {
-  const emailCu = DuLieu?.DuLieu;
+  const emailCu = DuLieu?.email || DuLieu?.Email || '';
   const id = DuLieu?.id;
 
   const [email, setEmail] = useState('');
@@ -34,6 +34,7 @@ function ChinhSuaEmail({ DuLieu, url }) {
   };
 
   const handleUpdate = async () => {
+    alert(JSON.stringify({ email, otpValue, id }));
     setLoading(true);
     setErr('');
     setOk('');
@@ -74,7 +75,7 @@ function ChinhSuaEmail({ DuLieu, url }) {
       try {
         const XacThuc = await API.CallAPI(
           fun.objectToFormData({ email: email, TrangThai: 0 }),
-          { url: '/NguoiDung/XacThuc_email', PhuongThuc: 1 }
+          { url: `/NguoiDung/XacThuc_email?TrangThai=${DuLieu.TrangThai}`, PhuongThuc: 1 }
         );
 
         if (XacThuc.ThanhCong) {

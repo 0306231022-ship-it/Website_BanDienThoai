@@ -23,7 +23,7 @@ function ChinhSuaEmailVaSdt({ DuLieu }) {
         <button
           onClick={() =>
             OpenMoDal(
-              { DuLieu: DuLieu?.email },
+              { email: DuLieu?.email , TrangThai: DuLieu?.TrangThai },
               { TenTrang: "ChinhSuaEmail", url: `/NguoiDung/ChinhSuaEmailNguoiDung?TrangThai=${DuLieu?.TrangThai}` }
             )
           }

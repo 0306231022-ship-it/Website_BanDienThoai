@@ -36,7 +36,7 @@ export default class NhaCungCapModel{
             const [ketqqua] = await execute(
                 'UPDATE nhacungcap SET SDT=? WHERE IDNCC= ?',[sdt,id]
             );
-           return ketqqua.affectedRows > 0 ? true : false;
+           return ketqqua.affectedRows > 0;
         } catch (error) {
              console.error('Lỗi khi cập nhật số điện thoại nhà cung cấp:', error);
              return  false;
@@ -47,7 +47,7 @@ export default class NhaCungCapModel{
             const [ketqqua] = await execute(
                 'UPDATE nhacungcap SET EMAIL=? WHERE IDNCC= ?',[email,id]
             );
-              return ketqqua.affectedRows > 0 ? true : false;
+              return ketqqua.affectedRows > 0;
         } catch (error) {
              console.error('Lỗi khi cập nhật email nhà cung cấp:', error);
             return false;

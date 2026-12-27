@@ -14,18 +14,25 @@ export default class PhieuNhapModal {
             return false;
         }
     }
-    static async kiemtraidnd(idnd){
+    static async PhieuNhap_nhacungcap(id,offset,linit){
         try {
             const [rows] = await execute(
-                'SELECT * FROM nguoidung WHERE IDND = ? LIMIT 1',
-                [idnd]
+                `SELECT PN.*, ND.HOTEN
+             FROM phieunhap PN
+             LEFT JOIN nguoidung ND ON PN.IDND = ND.IDND
+             WHERE PN.IDNCC = ?
+             ORDER BY PN.NGAYNHAP DESC
+             LIMIT ? OFFSET ?
+                     `,
+                [id, linit, offset]
             );
-            return rows.length > 0;
+            return rows;
         } catch (error) {
-            console.error('Lỗi khi kiểm tra IDND:', error);
-            return false;
+            console.error('Lỗi khi lấy phiếu nhập theo nhà cung cấp:', error);
+            return [];
         }
     }
+
     static async kiemtrahang(sanpham){
         try {
             const [rows] = await execute(
@@ -541,19 +548,6 @@ export default class PhieuNhapModal {
                 DuLieu: [],
                 message: 'Lỗi hệ thống khi tìm kiếm phiếu nhập!'
             };
-        }
-    }
-    static async GetTTusers(){
-        try {
-            const [rows] = await execute(`
-                SELECT DISTINCT nd.IDND, nd.HOTEN
-                FROM phieunhap pn
-                JOIN nguoidung nd ON pn.IDND = nd.IDND
-            `);
-            return rows;
-        } catch (error) {
-            console.error('Lỗi khi lấy thông tin người dùng:', error);
-            return [];
         }
     }
     static async timkiem_phieunhap(key){

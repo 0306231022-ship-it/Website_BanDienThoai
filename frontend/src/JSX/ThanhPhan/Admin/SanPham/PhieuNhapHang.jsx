@@ -15,7 +15,7 @@ function PhieuNhapHang() {
         const LayThongKe = async () => {
             setloading(true);
             try {
-                const ketqua = await API.CallAPI(undefined, { url: '/admin/laythongke_phieunhap', PhuongThuc: 2 });
+                const ketqua = await API.CallAPI(undefined, { url: '/admin/laythongke_phieunhap?TrangThai=1', PhuongThuc: 2 });
                 if (ketqua.ThanhCong) {
                     setThongKe(ketqua.DuLieu);
                 }
@@ -33,7 +33,7 @@ function PhieuNhapHang() {
         setloading(true);
         const LoadDL = async () => {
             try {
-                const dulieu = await API.CallAPI(undefined, { url: `/admin/getPhieu?page=${Trang}`, PhuongThuc: 2 });
+                const dulieu = await API.CallAPI(undefined, { url: `/admin/getPhieu?page=${Trang}&TrangThai=1`, PhuongThuc: 2 });
                 setPhieuNhap(dulieu.phieunhap);
                 setkey(dulieu.pagination);
             } catch (error) {

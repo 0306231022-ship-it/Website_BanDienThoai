@@ -24,7 +24,7 @@ const HoaDonNhapKho = () => {
             setloading(true);
             try {
                 const laydata = await API.CallAPI(undefined, { 
-                    url: `/admin/dulieu_hoadon_nhapkho?id=${id}`, 
+                    url: `/admin/dulieu_hoadon_nhapkho?id=${id}&TrangThai=1`, 
                     PhuongThuc: 2 
                 });
                 if (laydata.ThanhCong) {

@@ -2,7 +2,6 @@ import React from 'react';
 import { useModalContext } from "../../../../../CONTEXT/QuanLiModal";
 
 function ThongTinLienHe({ DuLieu }) {
-    // 1. Ánh xạ dữ liệu an toàn (Fallback nếu dữ liệu null)
     const contactData = {
         NguoiDaiDien: DuLieu.nguoidaidien || 'Chưa cập nhật',
         SDT: DuLieu.sdt || 'Chưa cập nhật',
@@ -62,7 +61,7 @@ function ThongTinLienHe({ DuLieu }) {
 
                 {/* 2. SỐ ĐIỆN THOẠI */}
                 <button 
-                    onClick={() => OpenMoDal({ DuLieu: contactData.SDT, id: contactData.id }, { TenTrang: 'ChinhSuaSo', url: '/admin/ChinhSuaSDT' })} 
+                    onClick={() => OpenMoDal({ DuLieu: contactData.SDT, id: contactData.id }, { TenTrang: 'ChinhSuaSo', url: '/admin/ChinhSuaSDT?TrangThai=1' })} 
                     className="w-full flex items-center p-3 bg-slate-50 border border-slate-100 rounded-xl transition-all group hover:bg-white hover:shadow-md hover:border-emerald-200 hover:scale-[1.01]"
                 >
                     <div className="w-10 h-10 bg-white shadow-sm text-emerald-500 rounded-lg flex items-center justify-center border border-slate-100 group-hover:bg-emerald-500 group-hover:text-white transition-colors duration-300 shrink-0">
@@ -79,7 +78,7 @@ function ThongTinLienHe({ DuLieu }) {
 
                 {/* 3. EMAIL */}
                 <button 
-                    onClick={() => OpenMoDal({ DuLieu: contactData.Email, id: contactData.id }, { TenTrang: 'ChinhSuaEmail', url: '/admin/ChinhSuaEmailNCC' })} 
+                    onClick={() => OpenMoDal({ DuLieu: contactData.Email, id: contactData.id }, { TenTrang: 'ChinhSuaTen', url: '/admin/ChinhSuaEmailNCC?TrangThai=1' })} 
                     className="w-full flex items-center p-3 bg-slate-50 border border-slate-100 rounded-xl transition-all group hover:bg-white hover:shadow-md hover:border-rose-200 hover:scale-[1.01]"
                 >
                     <div className="w-10 h-10 bg-white shadow-sm text-rose-500 rounded-lg flex items-center justify-center border border-slate-100 group-hover:bg-rose-500 group-hover:text-white transition-colors duration-300 shrink-0">

@@ -355,7 +355,7 @@ export default class CanhanADController{
         }
     }
     static async ChinhSuaEmailNguoiDung(req,res){
-         const userId = req.user.id;
+         const userId = req.user.id;        
         try {
             const DuLieu = req.body;
               await Promise.all([
@@ -416,6 +416,37 @@ export default class CanhanADController{
                 ThanhCong:false,
                 message:'Lỗi hệ thống khi hủy mã OTP đã thực hiện'
             })
+        }
+        const user = await adminModel.LayTT_ID(userId);
+        const trangthai = user.LOAIND;
+          if(trangthai === 1){
+                res.clearCookie('token_admin', {
+                    httpOnly: true,
+                    sameSite: 'lax',
+                    secure: false,
+                    path: '/'
+                });
+            }else{
+                res.clearCookie('token_nguoidung', {
+                    httpOnly: true,
+                    sameSite: 'lax',
+                    secure: false,
+                    path: '/'
+                });
+            }
+        const token = generateToken(user);
+        if(trangthai === 1){
+            res.cookie('token_admin', token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                maxAge: 24 * 60 * 60 * 1000 // 24 hours
+            });
+        }else{
+            res.cookie('token_nguoidung', token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                maxAge: 24 * 60 * 60 * 1000 // 24 hours
+            });
         }
         return res.json({
             ThanhCong:true,
@@ -543,6 +574,13 @@ export default class CanhanADController{
                 .notEmpty().withMessage('Email không được bỏ trống!')
                 .isEmail().withMessage('Email không đúng định dạng!')
                 .isLength({ max: 255 }).withMessage('Email vượt quá ký tự quy định!')
+                .custom(async (value) => {
+                    const kiemtra = await adminModel.kiemtra_email(value);
+                    if (!kiemtra) {
+                        throw new Error('Email không tồn tại!');
+                    }
+                    return true;
+                })
                 .run(req),
             body('MatKhauMoi')
                 .trim()
